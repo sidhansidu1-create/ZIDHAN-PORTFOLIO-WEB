@@ -12,3 +12,12 @@ AGENTS.md
 GEMINI.md
 README.md
 SEO
+
+# Unused raw originals in root images/ (live pages use .webp or Cloudinary)
+/images/*.png
+/images/*.jpg
+/images/*.jpeg
+
+# Unused PDF.js vendor files (flipbook uses pre-rendered WebP/JPG pages)
+/utils/vendor/pdf.min.js
+/utils/vendor/pdf.worker.min.js

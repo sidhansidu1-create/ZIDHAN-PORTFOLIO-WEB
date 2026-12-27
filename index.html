@@ -259,7 +259,8 @@
     </script>
     
     <!-- Preload Hero LCP Background Image for Instant Mobile LCP -->
-    <link rel="preload" as="image" href="images/cosmic-bg.webp" type="image/webp">
+    <link rel="preload" as="image" href="images/cosmic-bg.webp" type="image/webp" fetchpriority="high">
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
 
     <!-- Google Fonts (Preconnected & Non-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -269,17 +270,10 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap"></noscript>
     
     <!-- CSS -->
-    <link rel="stylesheet" href="style.min.css?v=3.9">
-    <!-- Icons (Lucide & Font Awesome) -->
-    <script src="https://unpkg.com/lucide@latest" defer></script>
-    <!-- Cloudflare Turnstile: explicit preload silences the browser preload-not-used warning
-         (Cloudflare's own CDN edge/Speed injects one automatically; declaring it ourselves
-          ensures the correct as="script" + crossorigin attrs and suppresses the console noise) -->
-    <link rel="preload" href="https://challenges.cloudflare.com/turnstile/v0/api.js" as="script" crossorigin="anonymous">
-    <!-- defer (not async+defer) so the script executes in document order after parsing,
-         matching the preload timing the browser expects -->
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer crossorigin="anonymous"
-        onerror="window.turnstileLoadFailed=true;console.warn('Turnstile failed to load – spam check skipped.');"></script>
+    <link rel="stylesheet" href="style.min.css?v=4.0">
+    <!-- Icons (Self-hosted Lucide subset: 91 icons, ~17 KB vs 519 KB CDN) -->
+    <script src="lucide-lite.min.js?v=1.0" defer></script>
+    <!-- Cloudflare Turnstile is lazy-loaded in script.js when #contact approaches viewport -->
 </head>
 <body>
     <!-- Top Neon Scroll Progress Bar -->
@@ -454,7 +448,7 @@
                     <div class="brand-card brand-card-tictac">
                         <div class="brand-card-inner">
                             <div class="brand-post-image-wrap">
-                                <img src="images/tictac_post.webp" alt="Tic Tac India Post - Pass the Freshness" class="brand-post-image" loading="lazy" decoding="async">
+                                <img src="images/tictac_post.webp" alt="Tic Tac India Post - Pass the Freshness" class="brand-post-image" loading="lazy" decoding="async" width="600" height="600">
                             </div>
                             <div class="brand-comment-section">
                                 <div class="insta-header">
@@ -489,7 +483,7 @@
                                 <img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_600,c_limit/v1778087337/7up-cover_ezjvqg.jpg"
                                      srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_420,c_limit/v1778087337/7up-cover_ezjvqg.jpg 420w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_750,c_limit/v1778087337/7up-cover_ezjvqg.jpg 750w"
                                      sizes="(max-width: 600px) 100vw, 420px"
-                                     alt="7UP India Post - Quench Your Thirst" class="brand-post-image" loading="lazy" decoding="async">
+                                     alt="7UP India Post - Quench Your Thirst" class="brand-post-image" loading="lazy" decoding="async" width="600" height="750">
                             </div>
                             <div class="brand-comment-section">
                                 <div class="insta-header">
@@ -531,7 +525,7 @@
                 <div class="about-grid">
                     <div class="about-image-container fade-up reveal-left">
                         <div class="profile-frame">
-                        <img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_800,c_limit/v1789033531/1758737572106_1_xsoshc.png" alt="Muhammed Sidhan (ZIDHANZID) - Freelance Brand Designer & Visual Storyteller" class="profile-photo moody-filter" loading="eager" fetchpriority="high" width="600" height="800">
+                        <img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_800,c_limit/v1789033531/1758737572106_1_xsoshc.png" alt="Muhammed Sidhan (ZIDHANZID) - Freelance Brand Designer & Visual Storyteller" class="profile-photo moody-filter" loading="lazy" decoding="async" width="600" height="800">
                     </div>
                     </div>
                     <div class="about-text-container fade-up reveal-right">
@@ -591,27 +585,27 @@
                     <div class="kibblix-viewport" id="kibblixViewport">
                         <div class="kibblix-track" id="kibblixTrack">
                             <!-- 21 Cloudinary Branding Showcase Pages (f_auto,q_auto = WebP + compression) -->
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779372309/lOGO_PAGE_1_y44iyn.png" alt="Kibblix Page 1 - Logo Page" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779372309/ABOUT_US_PAGE_2_pmtwxt.png" alt="Kibblix Page 2 - About Us Page" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779372307/BRAND_PERSONALITY_PAGE_3_rvnktr.png" alt="Kibblix Page 3 - Brand Personality" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779372307/ARANIC_LOGO_ILLUSTRATION_PAGE_4_ysfvmz.png" alt="Kibblix Page 4 - Arabic Logo Illustration" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779372307/ARABIC_LOGO_5_tsqqlg.png" alt="Kibblix Page 5 - Arabic Logo" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779372308/KIBBLIX_LOGO_ILLUSTRATION_PAGE_6_yb9nsq.png" alt="Kibblix Page 6 - Kibblix Logo Illustration" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779372308/KIBBLIX_LOGO_PAGE_7_vujhg7.png" alt="Kibblix Page 7 - Kibblix Logo" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779372310/tagline_PAGE_8_rsymfv.png" alt="Kibblix Page 8 - Tagline" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779372309/logo_and_concept_PAGE_9_c0z5iv.png" alt="Kibblix Page 9 - Logo and Concept" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779372314/brand_voice_PAGE_10_yz2m6p.png" alt="Kibblix Page 10 - Brand Voice" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779372308/COLOUR_PALETTE_PAGE_11_thvyz4.png" alt="Kibblix Page 11 - Colour Palette" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779372310/TYPOGRAPHY_PAGE_12_sa3vqf.png" alt="Kibblix Page 12 - Typography" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779372309/PAGE_13_nif9du.png" alt="Kibblix Page 13" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779372311/LOGOS_APPLICATIONS_PAGE_14_j9cypf.png" alt="Kibblix Page 14 - Logos Applications" loading="lazy" width="1200" height="675" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779372308/dont_use_PAGE_15_kutrlz.png" alt="Kibblix Page 15 - Don't Use Rule" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779372310/PAGE_16_tgjobr.png" alt="Kibblix Page 16" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779372309/LOGO_SIGNS_PAGE_17_mqjgtp.png" alt="Kibblix Page 17 - Logo Signs" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779373430/mockups_page_18_1_hkm4le.png" alt="Kibblix Page 18 - Mockups 1" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779373430/mockups_page_18_2_xnylmq.png" alt="Kibblix Page 19 - Mockups 2" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779373429/mockups_page_18_3_j5lzij.png" alt="Kibblix Page 20 - Mockups 3" loading="lazy" width="1920" height="1080" decoding="async"></div>
-                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1400,c_limit/v1779372310/THANK_19_wcpdrz.png" alt="Kibblix Page 21 - Thank You" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779372309/lOGO_PAGE_1_y44iyn.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779372309/lOGO_PAGE_1_y44iyn.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372309/lOGO_PAGE_1_y44iyn.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 1 - Logo Page" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779372309/ABOUT_US_PAGE_2_pmtwxt.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779372309/ABOUT_US_PAGE_2_pmtwxt.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372309/ABOUT_US_PAGE_2_pmtwxt.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 2 - About Us Page" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779372307/BRAND_PERSONALITY_PAGE_3_rvnktr.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779372307/BRAND_PERSONALITY_PAGE_3_rvnktr.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372307/BRAND_PERSONALITY_PAGE_3_rvnktr.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 3 - Brand Personality" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779372307/ARANIC_LOGO_ILLUSTRATION_PAGE_4_ysfvmz.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779372307/ARANIC_LOGO_ILLUSTRATION_PAGE_4_ysfvmz.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372307/ARANIC_LOGO_ILLUSTRATION_PAGE_4_ysfvmz.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 4 - Arabic Logo Illustration" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779372307/ARABIC_LOGO_5_tsqqlg.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779372307/ARABIC_LOGO_5_tsqqlg.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372307/ARABIC_LOGO_5_tsqqlg.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 5 - Arabic Logo" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779372308/KIBBLIX_LOGO_ILLUSTRATION_PAGE_6_yb9nsq.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779372308/KIBBLIX_LOGO_ILLUSTRATION_PAGE_6_yb9nsq.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372308/KIBBLIX_LOGO_ILLUSTRATION_PAGE_6_yb9nsq.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 6 - Kibblix Logo Illustration" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779372308/KIBBLIX_LOGO_PAGE_7_vujhg7.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779372308/KIBBLIX_LOGO_PAGE_7_vujhg7.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372308/KIBBLIX_LOGO_PAGE_7_vujhg7.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 7 - Kibblix Logo" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779372310/tagline_PAGE_8_rsymfv.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779372310/tagline_PAGE_8_rsymfv.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372310/tagline_PAGE_8_rsymfv.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 8 - Tagline" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779372309/logo_and_concept_PAGE_9_c0z5iv.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779372309/logo_and_concept_PAGE_9_c0z5iv.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372309/logo_and_concept_PAGE_9_c0z5iv.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 9 - Logo and Concept" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779372314/brand_voice_PAGE_10_yz2m6p.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779372314/brand_voice_PAGE_10_yz2m6p.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372314/brand_voice_PAGE_10_yz2m6p.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 10 - Brand Voice" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779372308/COLOUR_PALETTE_PAGE_11_thvyz4.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779372308/COLOUR_PALETTE_PAGE_11_thvyz4.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372308/COLOUR_PALETTE_PAGE_11_thvyz4.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 11 - Colour Palette" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779372310/TYPOGRAPHY_PAGE_12_sa3vqf.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779372310/TYPOGRAPHY_PAGE_12_sa3vqf.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372310/TYPOGRAPHY_PAGE_12_sa3vqf.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 12 - Typography" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779372309/PAGE_13_nif9du.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779372309/PAGE_13_nif9du.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372309/PAGE_13_nif9du.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 13" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779372311/LOGOS_APPLICATIONS_PAGE_14_j9cypf.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779372311/LOGOS_APPLICATIONS_PAGE_14_j9cypf.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372311/LOGOS_APPLICATIONS_PAGE_14_j9cypf.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 14 - Logos Applications" loading="lazy" width="1200" height="675" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779372308/dont_use_PAGE_15_kutrlz.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779372308/dont_use_PAGE_15_kutrlz.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372308/dont_use_PAGE_15_kutrlz.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 15 - Don't Use Rule" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779372310/PAGE_16_tgjobr.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779372310/PAGE_16_tgjobr.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372310/PAGE_16_tgjobr.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 16" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779372309/LOGO_SIGNS_PAGE_17_mqjgtp.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779372309/LOGO_SIGNS_PAGE_17_mqjgtp.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372309/LOGO_SIGNS_PAGE_17_mqjgtp.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 17 - Logo Signs" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779373430/mockups_page_18_1_hkm4le.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779373430/mockups_page_18_1_hkm4le.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779373430/mockups_page_18_1_hkm4le.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 18 - Mockups 1" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779373430/mockups_page_18_2_xnylmq.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779373430/mockups_page_18_2_xnylmq.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779373430/mockups_page_18_2_xnylmq.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 19 - Mockups 2" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779373429/mockups_page_18_3_j5lzij.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779373429/mockups_page_18_3_j5lzij.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779373429/mockups_page_18_3_j5lzij.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 20 - Mockups 3" loading="lazy" width="1920" height="1080" decoding="async"></div>
+                            <div class="kibblix-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1000,c_limit/v1779372310/THANK_19_wcpdrz.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_700,c_limit/v1779372310/THANK_19_wcpdrz.png 700w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1200,c_limit/v1779372310/THANK_19_wcpdrz.png 1200w" sizes="(max-width: 768px) 100vw, 1000px" alt="Kibblix Page 21 - Thank You" loading="lazy" width="1920" height="1080" decoding="async"></div>
                         </div>
                     </div>
 
@@ -639,7 +633,7 @@
                             <img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_800,c_limit/v1778787978/FRAGRO_16_9_ugay9u.png"
                                  srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778787978/FRAGRO_16_9_ugay9u.png 500w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_900,c_limit/v1778787978/FRAGRO_16_9_ugay9u.png 900w"
                                  sizes="(max-width: 768px) 100vw, 500px"
-                                 alt="Fragro Branding" class="work-image" loading="lazy" decoding="async">
+                                 alt="Fragro Branding" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                         </div>
                         <div class="work-details">
                             <h3 class="work-title">FRAGRO PERFUME LAB</h3>
@@ -651,7 +645,7 @@
                             <img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_650,c_limit/v1778087338/GLOBAL_SOLUTION_CATERING_kb378l.jpg"
                                  srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_450,c_limit/v1778087338/GLOBAL_SOLUTION_CATERING_kb378l.jpg 450w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_750,c_limit/v1778087338/GLOBAL_SOLUTION_CATERING_kb378l.jpg 750w"
                                  sizes="(max-width: 768px) 100vw, 450px"
-                                 alt="Global Solution Catering" class="work-image" loading="lazy" decoding="async">
+                                 alt="Global Solution Catering" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                         </div>
                         <div class="work-details">
                             <h3 class="work-title">GLOBAL SOLUTION CATERING</h3>
@@ -660,7 +654,7 @@
                     </div>
                     <div class="work-card" data-project="zidhaf-kitchen">
                         <div class="work-image-container">
-                            <img src="images/ZIDHAF BRANDING.webp" alt="Zidhaf Kitchen" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/ZIDHAF BRANDING.webp" alt="Zidhaf Kitchen" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                         </div>
                         <div class="work-details">
                             <h3 class="work-title">ZIDHAF KITCHEN</h3>
@@ -688,15 +682,15 @@
                 </div>
                 
                 <div class="instagram-grid fade-up">
-                    <div class="insta-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1080,c_limit/v1778681835/FRAGRO_1_oblsh9.png" alt="Fragro 1" loading="lazy" decoding="async"></div>
-                    <div class="insta-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1080,c_limit/v1778681829/FRAGRO_2_r6vyta.png" alt="Fragro 2" loading="lazy" decoding="async"></div>
-                    <div class="insta-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1080,c_limit/v1778681836/FRAGRO_3_lf3vmh.png" alt="Fragro 3" loading="lazy" decoding="async"></div>
-                    <div class="insta-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1080,c_limit/v1778681829/FRAGRO_4_tnlnxa.png" alt="Fragro 4" loading="lazy" decoding="async"></div>
-                    <div class="insta-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1080,c_limit/v1778681829/FRAGRO_5_bezbxa.png" alt="Fragro 5" loading="lazy" decoding="async"></div>
-                    <div class="insta-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1080,c_limit/v1778681829/FRAGRO_6_afw14d.png" alt="Fragro 6" loading="lazy" decoding="async"></div>
-                    <div class="insta-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1080,c_limit/v1778681830/FRAGRO_7_r4lxr2.png" alt="Fragro 7" loading="lazy" decoding="async"></div>
-                    <div class="insta-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1080,c_limit/v1778681830/FRAGRO_8_pxgfmm.png" alt="Fragro 8" loading="lazy" decoding="async"></div>
-                    <div class="insta-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1080,c_limit/v1778681830/FRAGRO_9_npp6f6.png" alt="Fragro 9" loading="lazy" decoding="async"></div>
+                    <div class="insta-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778681835/FRAGRO_1_oblsh9.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_360,c_limit/v1778681835/FRAGRO_1_oblsh9.png 360w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_720,c_limit/v1778681835/FRAGRO_1_oblsh9.png 720w" sizes="(max-width: 768px) 33vw, 400px" alt="Fragro 1" width="500" height="625" loading="lazy" decoding="async"></div>
+                    <div class="insta-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778681829/FRAGRO_2_r6vyta.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_360,c_limit/v1778681829/FRAGRO_2_r6vyta.png 360w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_720,c_limit/v1778681829/FRAGRO_2_r6vyta.png 720w" sizes="(max-width: 768px) 33vw, 400px" alt="Fragro 2" width="500" height="625" loading="lazy" decoding="async"></div>
+                    <div class="insta-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778681836/FRAGRO_3_lf3vmh.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_360,c_limit/v1778681836/FRAGRO_3_lf3vmh.png 360w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_720,c_limit/v1778681836/FRAGRO_3_lf3vmh.png 720w" sizes="(max-width: 768px) 33vw, 400px" alt="Fragro 3" width="500" height="625" loading="lazy" decoding="async"></div>
+                    <div class="insta-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778681829/FRAGRO_4_tnlnxa.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_360,c_limit/v1778681829/FRAGRO_4_tnlnxa.png 360w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_720,c_limit/v1778681829/FRAGRO_4_tnlnxa.png 720w" sizes="(max-width: 768px) 33vw, 400px" alt="Fragro 4" width="500" height="625" loading="lazy" decoding="async"></div>
+                    <div class="insta-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778681829/FRAGRO_5_bezbxa.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_360,c_limit/v1778681829/FRAGRO_5_bezbxa.png 360w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_720,c_limit/v1778681829/FRAGRO_5_bezbxa.png 720w" sizes="(max-width: 768px) 33vw, 400px" alt="Fragro 5" width="500" height="625" loading="lazy" decoding="async"></div>
+                    <div class="insta-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778681829/FRAGRO_6_afw14d.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_360,c_limit/v1778681829/FRAGRO_6_afw14d.png 360w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_720,c_limit/v1778681829/FRAGRO_6_afw14d.png 720w" sizes="(max-width: 768px) 33vw, 400px" alt="Fragro 6" width="500" height="625" loading="lazy" decoding="async"></div>
+                    <div class="insta-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778681830/FRAGRO_7_r4lxr2.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_360,c_limit/v1778681830/FRAGRO_7_r4lxr2.png 360w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_720,c_limit/v1778681830/FRAGRO_7_r4lxr2.png 720w" sizes="(max-width: 768px) 33vw, 400px" alt="Fragro 7" width="500" height="625" loading="lazy" decoding="async"></div>
+                    <div class="insta-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778681830/FRAGRO_8_pxgfmm.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_360,c_limit/v1778681830/FRAGRO_8_pxgfmm.png 360w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_720,c_limit/v1778681830/FRAGRO_8_pxgfmm.png 720w" sizes="(max-width: 768px) 33vw, 400px" alt="Fragro 8" width="500" height="625" loading="lazy" decoding="async"></div>
+                    <div class="insta-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778681830/FRAGRO_9_npp6f6.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_360,c_limit/v1778681830/FRAGRO_9_npp6f6.png 360w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_720,c_limit/v1778681830/FRAGRO_9_npp6f6.png 720w" sizes="(max-width: 768px) 33vw, 400px" alt="Fragro 9" width="500" height="625" loading="lazy" decoding="async"></div>
                 </div>
 
                 <!-- NEW CTA Question Area -->
@@ -813,7 +807,7 @@
                     </div>
                     <div class="work-card" data-project="buqyan-branding" data-category="branding" data-featured="true">
                         <div class="work-image-container">
-                            <img src="images/buqyan-cover.webp" alt="Buqyan Studios" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/buqyan-cover.webp" alt="Buqyan Studios" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                         </div>
                         <div class="work-details">
                             <h3 class="work-title">BUQYAN STUDIOS</h3>
@@ -822,7 +816,7 @@
                     </div>
                     <div class="work-card" data-project="bakeland-branding" data-category="branding">
                         <div class="work-image-container">
-                            <img src="images/bakeland-cover.webp" alt="Bake Land Bakery" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/bakeland-cover.webp" alt="Bake Land Bakery" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                         </div>
                         <div class="work-details">
                             <h3 class="work-title">BAKE LAND BAKERY</h3>
@@ -833,98 +827,98 @@
                     <!-- POSTERS -->
                     <div class="work-card" data-project="al-balad" data-category="posters">
                         <div class="work-image-container">
-                            <img src="images/albalad-cover.webp" alt="Al Balad" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/albalad-cover.webp" alt="Al Balad" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">Al Balad</h3><p class="work-category">POSTER DESIGN</p></div>
                     </div>
                     <div class="work-card" data-project="7-up" data-category="posters">
                         <div class="work-image-container">
-                            <img src="images/7up-cover.webp" alt="7 UP" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/7up-cover.webp" alt="7 UP" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">7 UP</h3><p class="work-category">POSTER DESIGN</p></div>
                     </div>
                     <div class="work-card" data-project="uefa" data-category="posters">
                         <div class="work-image-container">
-                            <img src="images/UEFA CHAMPIONS LEAGUE.webp" alt="UEFA" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/UEFA CHAMPIONS LEAGUE.webp" alt="UEFA" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">UEFA CHAMPIONS LEAGUE</h3><p class="work-category">POSTER DESIGN</p></div>
                     </div>
                     <div class="work-card" data-project="akale-poster" data-category="posters">
                         <div class="work-image-container">
-                            <img src="images/AKALE.webp" alt="AKALE" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/AKALE.webp" alt="AKALE" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">AKALE</h3><p class="work-category">POSTER DESIGN</p></div>
                     </div>
                     <div class="work-card" data-project="dreck" data-category="posters">
                         <div class="work-image-container">
-                            <img src="images/DRECK MOVIE POSTER.webp" alt="DRECK" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/DRECK MOVIE POSTER.webp" alt="DRECK" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">DRECK FILM POSTER</h3><p class="work-category">POSTER DESIGN</p></div>
                     </div>
                     <div class="work-card" data-project="raayan" data-category="posters">
                         <div class="work-image-container">
-                            <img src="images/RAAYAN.webp" alt="RAAYAN" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/RAAYAN.webp" alt="RAAYAN" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">RAAYAN</h3><p class="work-category">POSTER DESIGN</p></div>
                     </div>
                     <div class="work-card" data-project="spiderman" data-category="posters">
                         <div class="work-image-container">
-                            <img src="images/SPIDERMAN.webp" alt="SPIDERMAN" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/SPIDERMAN.webp" alt="SPIDERMAN" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">SPIDERMAN</h3><p class="work-category">POSTER DESIGN</p></div>
                     </div>
                     <div class="work-card" data-project="retro" data-category="posters">
                         <div class="work-image-container">
-                            <img src="images/RETRO.webp" alt="RETRO" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/RETRO.webp" alt="RETRO" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">RETRO</h3><p class="work-category">POSTER DESIGN</p></div>
                     </div>
                     <div class="work-card" data-project="maggi" data-category="posters">
                         <div class="work-image-container">
-                            <img src="images/MAGGI.webp" alt="MAGGI" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/MAGGI.webp" alt="MAGGI" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">MAGGI</h3><p class="work-category">POSTER DESIGN</p></div>
                     </div>
                     <div class="work-card" data-project="crunch" data-category="posters">
                         <div class="work-image-container">
-                            <img src="images/CRUNCH.webp" alt="CRUNCH" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/CRUNCH.webp" alt="CRUNCH" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">CRUNCH</h3><p class="work-category">POSTER DESIGN</p></div>
                     </div>
                     <div class="work-card" data-project="f4fish" data-category="posters">
                         <div class="work-image-container">
-                            <img src="images/F4FISH.webp" alt="F4FISH" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/F4FISH.webp" alt="F4FISH" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">F4FISH</h3><p class="work-category">POSTER DESIGN</p></div>
                     </div>
                     <div class="work-card" data-project="bakeland-grid" data-category="posters">
                         <div class="work-image-container">
-                            <img src="images/Bake Land Instagram Grid.webp" alt="Bake Land Instagram Grid" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/Bake Land Instagram Grid.webp" alt="Bake Land Instagram Grid" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">Bake Land Instagram Grid</h3><p class="work-category">SOCIAL MEDIA DESIGN</p></div>
                     </div>
                     <div class="work-card" data-project="malabar-mess" data-category="posters">
                         <div class="work-image-container">
-                            <img src="images/Malabar Mess.webp" alt="Malabar Mess" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/Malabar Mess.webp" alt="Malabar Mess" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">Malabar Mess</h3><p class="work-category">POSTER DESIGN</p></div>
                     </div>
                     <div class="work-card" data-project="super-sunday" data-category="posters">
                         <div class="work-image-container">
-                            <img src="images/super sunday bake land poster.webp" alt="Super Sunday" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/super sunday bake land poster.webp" alt="Super Sunday" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">Super Sunday Poster</h3><p class="work-category">POSTER DESIGN</p></div>
@@ -933,21 +927,21 @@
                     <!-- VIDEO -->
                     <div class="work-card" data-project="akale-video" data-category="video" data-featured="true">
                         <div class="work-image-container">
-                            <img src="images/AKALE SHORT FILM.webp" alt="AKALE SHORT FILM" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/AKALE SHORT FILM.webp" alt="AKALE SHORT FILM" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">AKALE SHORT FILM</h3><p class="work-category">VIDEO PRODUCTION</p></div>
                     </div>
                     <div class="work-card" data-project="porsche" data-category="video">
                         <div class="work-image-container">
-                            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&auto=format&fit=crop" alt="Porsche GT3" class="work-image" loading="lazy" decoding="async">
+                            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&auto=format&fit=crop" alt="Porsche GT3" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">Porsche GT3</h3><p class="work-category">VIDEO EDITING</p></div>
                     </div>
                     <div class="work-card" data-project="panda" data-category="video">
                         <div class="work-image-container">
-                            <img src="images/kungfupanda.webp" alt="KUNGFU PANDA" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/kungfupanda.webp" alt="KUNGFU PANDA" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">KUNGFU PANDA</h3><p class="work-category">VIDEO EDITING</p></div>
@@ -956,27 +950,27 @@
                     <!-- MOTION -->
                     <div class="work-card" data-project="buqyan-motion" data-category="motion" data-featured="true">
                         <div class="work-image-container">
-                            <img src="images/buqyan-cover.webp" alt="BUQYAN ANIMATION" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/buqyan-cover.webp" alt="BUQYAN ANIMATION" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">BUQYAN STUDIOS ANIMATION</h3><p class="work-category">MOTION GRAPHICS</p></div>
                     </div>
                     <div class="work-card" data-project="buqyan-legend" data-category="motion" data-featured="true">
                         <div class="work-image-container">
-                            <img src="images/BUQYAN STUDIOS LEGEND.webp" alt="BUQYAN LEGEND" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/BUQYAN STUDIOS LEGEND.webp" alt="BUQYAN LEGEND" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                         </div>
                         <div class="work-details"><h3 class="work-title">BUQYAN STUDIOS LEGEND</h3><p class="work-category">MOTION GRAPHICS</p></div>
                     </div>
                     <div class="work-card" data-project="spotify" data-category="motion">
                         <div class="work-image-container">
-                            <img src="images/SPOTIFY.webp" alt="SPOTIFY" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/SPOTIFY.webp" alt="SPOTIFY" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">SPOTIFY LOGO ANIMATION</h3><p class="work-category">MOTION GRAPHICS</p></div>
                     </div>
                     <div class="work-card" data-project="boat" data-category="motion">
                         <div class="work-image-container">
-                            <img src="images/boat.webp" alt="BOAT" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/boat.webp" alt="BOAT" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">Boat logo Animation</h3><p class="work-category">MOTION GRAPHICS</p></div>
@@ -985,26 +979,26 @@
                     <!-- PRINT -->
                     <div class="work-card" data-project="samsung-print" data-category="print">
                         <div class="work-image-container">
-                            <img src="images/SAMSUNG catalogue.webp" alt="Samsung Catalogue" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/SAMSUNG catalogue.webp" alt="Samsung Catalogue" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                         </div>
                         <div class="work-details"><h3 class="work-title">SAMSUNG CATALOGUE</h3><p class="work-category">PRINT DESIGN</p></div>
                     </div>
                     <div class="work-card" data-project="tictac-print" data-category="print">
                         <div class="work-image-container">
-                            <img src="images/tictac.webp" alt="TicTac Ad" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/tictac.webp" alt="TicTac Ad" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                         </div>
                         <div class="work-details"><h3 class="work-title">TICTAC AD</h3><p class="work-category">PRINT DESIGN</p></div>
                     </div>
                     <div class="work-card" data-project="ponnani-print" data-category="print">
                         <div class="work-image-container">
-                            <img src="images/brochure design.webp" alt="Brochure" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/brochure design.webp" alt="Brochure" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">BROCHURE DESIGN</h3><p class="work-category">PRINT DESIGN</p></div>
                     </div>
                     <div class="work-card" data-project="bakeland-menu" data-category="print">
                         <div class="work-image-container">
-                            <img src="images/bake land menu.webp" alt="Bake Land Menu" class="work-image" loading="lazy" decoding="async">
+                            <img src="images/bake land menu.webp" alt="Bake Land Menu" class="work-image" loading="lazy" decoding="async" width="800" height="450">
                             
                         </div>
                         <div class="work-details"><h3 class="work-title">BAKE LAND MENU</h3><p class="work-category">PRINT DESIGN</p></div>
@@ -1038,22 +1032,22 @@
             </div>
             <div class="gallery-wrapper" id="gallery-wrapper">
                 <div class="poster-track" id="posterTrack">
-                    <div class="poster-item"><img src="images/AKALE.webp" alt="AKALE" loading="lazy" decoding="async"></div>
-                    <div class="poster-item"><img src="images/albalad-cover.webp" alt="AL BALAD" loading="lazy" decoding="async"></div>
-                    <div class="poster-item"><img src="images/F4FISH.webp" alt="F4FISH" loading="lazy" decoding="async"></div>
-                    <div class="poster-item"><img src="images/RAAYAN.webp" alt="RAAYAN" loading="lazy" decoding="async"></div>
-                    <div class="poster-item"><img src="images/SPIDERMAN.webp" alt="SPIDERMAN" loading="lazy" decoding="async"></div>
-                    <div class="poster-item"><img src="images/RETRO.webp" alt="RETRO" loading="lazy" decoding="async"></div>
-                    <div class="poster-item"><img src="images/MAGGI.webp" alt="MAGGI" loading="lazy" decoding="async"></div>
-                    <div class="poster-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1080,c_limit/v1778681835/FRAGRO_1_oblsh9.png" alt="Fragro 1" loading="lazy" decoding="async"></div>
-                    <div class="poster-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1080,c_limit/v1778681829/FRAGRO_2_r6vyta.png" alt="Fragro 2" loading="lazy" decoding="async"></div>
-                    <div class="poster-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1080,c_limit/v1778681836/FRAGRO_3_lf3vmh.png" alt="Fragro 3" loading="lazy" decoding="async"></div>
-                    <div class="poster-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1080,c_limit/v1778681829/FRAGRO_4_tnlnxa.png" alt="Fragro 4" loading="lazy" decoding="async"></div>
-                    <div class="poster-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1080,c_limit/v1778681829/FRAGRO_5_bezbxa.png" alt="Fragro 5" loading="lazy" decoding="async"></div>
-                    <div class="poster-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1080,c_limit/v1778681829/FRAGRO_6_afw14d.png" alt="Fragro 6" loading="lazy" decoding="async"></div>
-                    <div class="poster-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1080,c_limit/v1778681830/FRAGRO_7_r4lxr2.png" alt="Fragro 7" loading="lazy" decoding="async"></div>
-                    <div class="poster-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1080,c_limit/v1778681830/FRAGRO_8_pxgfmm.png" alt="Fragro 8" loading="lazy" decoding="async"></div>
-                    <div class="poster-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_1080,c_limit/v1778681830/FRAGRO_9_npp6f6.png" alt="Fragro 9" loading="lazy" decoding="async"></div>
+                    <div class="poster-item"><img src="images/AKALE.webp" alt="AKALE" width="450" height="562" loading="lazy" decoding="async"></div>
+                    <div class="poster-item"><img src="images/albalad-cover.webp" alt="AL BALAD" width="450" height="562" loading="lazy" decoding="async"></div>
+                    <div class="poster-item"><img src="images/F4FISH.webp" alt="F4FISH" width="450" height="562" loading="lazy" decoding="async"></div>
+                    <div class="poster-item"><img src="images/RAAYAN.webp" alt="RAAYAN" width="450" height="562" loading="lazy" decoding="async"></div>
+                    <div class="poster-item"><img src="images/SPIDERMAN.webp" alt="SPIDERMAN" width="450" height="562" loading="lazy" decoding="async"></div>
+                    <div class="poster-item"><img src="images/RETRO.webp" alt="RETRO" width="450" height="562" loading="lazy" decoding="async"></div>
+                    <div class="poster-item"><img src="images/MAGGI.webp" alt="MAGGI" width="450" height="562" loading="lazy" decoding="async"></div>
+                    <div class="poster-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778681835/FRAGRO_1_oblsh9.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_360,c_limit/v1778681835/FRAGRO_1_oblsh9.png 360w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_720,c_limit/v1778681835/FRAGRO_1_oblsh9.png 720w" sizes="(max-width: 768px) 33vw, 400px" alt="Fragro 1" width="450" height="562" loading="lazy" decoding="async"></div>
+                    <div class="poster-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778681829/FRAGRO_2_r6vyta.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_360,c_limit/v1778681829/FRAGRO_2_r6vyta.png 360w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_720,c_limit/v1778681829/FRAGRO_2_r6vyta.png 720w" sizes="(max-width: 768px) 33vw, 400px" alt="Fragro 2" width="450" height="562" loading="lazy" decoding="async"></div>
+                    <div class="poster-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778681836/FRAGRO_3_lf3vmh.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_360,c_limit/v1778681836/FRAGRO_3_lf3vmh.png 360w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_720,c_limit/v1778681836/FRAGRO_3_lf3vmh.png 720w" sizes="(max-width: 768px) 33vw, 400px" alt="Fragro 3" width="450" height="562" loading="lazy" decoding="async"></div>
+                    <div class="poster-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778681829/FRAGRO_4_tnlnxa.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_360,c_limit/v1778681829/FRAGRO_4_tnlnxa.png 360w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_720,c_limit/v1778681829/FRAGRO_4_tnlnxa.png 720w" sizes="(max-width: 768px) 33vw, 400px" alt="Fragro 4" width="450" height="562" loading="lazy" decoding="async"></div>
+                    <div class="poster-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778681829/FRAGRO_5_bezbxa.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_360,c_limit/v1778681829/FRAGRO_5_bezbxa.png 360w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_720,c_limit/v1778681829/FRAGRO_5_bezbxa.png 720w" sizes="(max-width: 768px) 33vw, 400px" alt="Fragro 5" width="450" height="562" loading="lazy" decoding="async"></div>
+                    <div class="poster-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778681829/FRAGRO_6_afw14d.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_360,c_limit/v1778681829/FRAGRO_6_afw14d.png 360w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_720,c_limit/v1778681829/FRAGRO_6_afw14d.png 720w" sizes="(max-width: 768px) 33vw, 400px" alt="Fragro 6" width="450" height="562" loading="lazy" decoding="async"></div>
+                    <div class="poster-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778681830/FRAGRO_7_r4lxr2.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_360,c_limit/v1778681830/FRAGRO_7_r4lxr2.png 360w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_720,c_limit/v1778681830/FRAGRO_7_r4lxr2.png 720w" sizes="(max-width: 768px) 33vw, 400px" alt="Fragro 7" width="450" height="562" loading="lazy" decoding="async"></div>
+                    <div class="poster-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778681830/FRAGRO_8_pxgfmm.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_360,c_limit/v1778681830/FRAGRO_8_pxgfmm.png 360w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_720,c_limit/v1778681830/FRAGRO_8_pxgfmm.png 720w" sizes="(max-width: 768px) 33vw, 400px" alt="Fragro 8" width="450" height="562" loading="lazy" decoding="async"></div>
+                    <div class="poster-item"><img src="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_500,c_limit/v1778681830/FRAGRO_9_npp6f6.png" srcset="https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_360,c_limit/v1778681830/FRAGRO_9_npp6f6.png 360w, https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_720,c_limit/v1778681830/FRAGRO_9_npp6f6.png 720w" sizes="(max-width: 768px) 33vw, 400px" alt="Fragro 9" width="450" height="562" loading="lazy" decoding="async"></div>
                 </div>
                 <!-- Nav buttons: absolute children of gallery-wrapper -->
                 <button class="control-btn prev-btn" id="prevBtn" aria-label="Previous">
@@ -1320,7 +1314,14 @@
         </section>
 
         <!-- 9. TESTIMONIALS -->
-        <section class="testimonials" id="testimonials">
+        <!-- Shared torn-paper geometry (reused across all 4 testimonial cards via <use>) -->
+    <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+        <defs>
+            <path id="shared-torn-fiber" d="M 12.0,15.5 L 21.4,12.5 L 31.0,14.8 L 40.5,13.2 L 50.1,16.5 L 59.6,15.2 L 69.2,12.8 L 78.7,14.9 L 88.3,16.1 L 97.8,13.4 L 107.4,14.7 L 116.9,17.2 L 126.5,15.1 L 136.0,13.5 L 145.6,16.8 L 155.1,15.4 L 164.7,13.9 L 174.2,16.2 L 183.8,17.5 L 193.3,14.1 L 202.9,13.8 L 212.4,16.7 L 222.0,15.9 L 231.5,13.5 L 241.1,15.2 L 250.6,17.4 L 260.2,15.5 L 269.7,13.8 L 279.3,16.1 L 288.8,17.2 L 298.4,14.5 L 307.9,13.9 L 317.5,16.8 L 327.0,15.6 L 336.6,13.4 L 346.1,15.7 L 355.7,17.1 L 365.2,15.2 L 374.8,13.8 L 384.3,16.4 L 393.9,17.3 L 403.4,14.6 L 413.0,13.7 L 422.5,16.9 L 432.1,15.4 L 441.6,13.5 L 451.2,15.8 L 460.7,17.2 L 470.3,15.1 L 479.8,13.9 L 489.4,16.5 L 498.9,17.4 L 508.5,14.8 L 518.0,13.6 L 527.6,16.7 L 537.1,15.5 L 546.7,13.4 L 556.2,15.9 L 565.8,17.3 L 575.3,15.2 L 584.9,13.8 L 594.4,16.6 L 604.0,17.1 L 613.5,14.7 L 623.1,13.8 L 632.6,16.8 L 642.2,15.3 L 651.7,13.5 L 661.3,16.0 L 670.8,17.2 L 680.4,15.0 L 689.9,13.9 L 699.5,16.7 L 709.0,17.3 L 718.6,14.9 L 728.1,13.6 L 737.7,16.5 L 747.2,15.4 L 756.8,13.5 L 768.0,15.0 L 767.2,21.5 L 769.5,31.2 L 766.8,40.8 L 768.4,50.5 L 766.1,60.1 L 769.2,69.8 L 767.5,79.4 L 768.9,89.1 L 766.3,98.7 L 768.7,108.4 L 767.1,118.0 L 769.4,127.7 L 766.8,137.3 L 768.2,147.0 L 766.5,156.6 L 769.1,166.3 L 767.4,175.9 L 768.8,185.6 L 766.2,195.2 L 768.6,204.9 L 767.0,214.5 L 769.3,224.2 L 766.7,233.8 L 768.1,243.5 L 766.4,253.1 L 769.0,262.8 L 767.3,272.4 L 768.7,282.1 L 766.1,291.7 L 768.5,301.4 L 766.9,311.0 L 769.2,320.7 L 766.6,330.3 L 768.0,340.0 L 766.3,349.6 L 768.9,359.3 L 767.2,368.9 L 768.6,378.6 L 766.0,388.2 L 768.4,397.9 L 766.8,407.5 L 769.1,417.2 L 767.0,425.5 L 756.8,426.5 L 747.2,424.8 L 737.7,427.2 L 728.1,425.4 L 718.6,423.8 L 709.0,426.9 L 699.5,425.2 L 689.9,423.9 L 680.4,427.1 L 670.8,425.5 L 661.3,423.6 L 651.7,426.8 L 642.2,425.3 L 632.6,423.7 L 623.1,427.0 L 613.5,425.4 L 604.0,423.8 L 594.4,426.9 L 584.9,425.2 L 575.3,423.9 L 565.8,427.2 L 556.2,425.1 L 546.7,423.7 L 537.1,426.8 L 527.6,425.3 L 518.0,423.8 L 508.5,427.1 L 498.9,425.4 L 489.4,423.6 L 479.8,426.9 L 470.3,425.2 L 460.7,423.8 L 451.2,427.0 L 441.6,425.3 L 432.1,423.9 L 422.5,427.2 L 413.0,425.1 L 403.4,423.6 L 393.9,426.8 L 384.3,425.4 L 374.8,423.7 L 365.2,427.1 L 355.7,425.3 L 346.1,423.8 L 336.6,426.9 L 327.0,425.2 L 317.5,423.9 L 307.9,427.2 L 298.4,425.1 L 288.8,423.7 L 279.3,426.8 L 269.7,425.3 L 260.2,423.8 L 250.6,427.1 L 241.1,425.4 L 231.5,423.6 L 222.0,426.9 L 212.4,425.2 L 202.9,423.8 L 193.3,427.0 L 183.8,425.3 L 174.2,423.9 L 164.7,427.2 L 155.1,425.1 L 145.6,423.6 L 136.0,426.8 L 126.5,425.4 L 116.9,423.7 L 107.4,427.1 L 97.8,425.3 L 88.3,423.8 L 78.7,426.9 L 69.2,425.2 L 59.6,423.9 L 50.1,427.2 L 40.5,425.1 L 31.0,423.7 L 21.4,426.8 L 12.0,424.5 L 11.2,417.2 L 13.5,407.5 L 10.8,397.9 L 12.4,388.2 L 10.1,378.6 L 13.2,368.9 L 11.5,359.3 L 12.9,349.6 L 10.3,340.0 L 12.7,330.3 L 11.1,320.7 L 13.4,311.0 L 10.8,301.4 L 12.2,291.7 L 10.5,282.1 L 13.1,272.4 L 11.4,262.8 L 12.8,253.1 L 10.2,243.5 L 12.6,233.8 L 11.0,224.2 L 13.3,214.5 L 10.7,204.9 L 12.1,195.2 L 10.4,185.6 L 13.0,175.9 L 11.3,166.3 L 12.7,156.6 L 10.1,147.0 L 12.5,137.3 L 10.9,127.7 L 13.2,118.0 L 10.6,108.4 L 12.0,98.7 L 10.3,89.1 L 12.9,79.4 L 11.2,69.8 L 12.6,60.1 L 10.0,50.5 L 12.4,40.8 L 10.8,31.2 L 13.1,21.5 Z"/>
+            <path id="shared-torn-body" d="M 16.0,19.5 L 25.4,16.5 L 35.0,18.8 L 44.5,17.2 L 54.1,20.5 L 63.6,19.2 L 73.2,16.8 L 82.7,18.9 L 92.3,20.1 L 101.8,17.4 L 111.4,18.7 L 120.9,21.2 L 130.5,19.1 L 140.0,17.5 L 149.6,20.8 L 159.1,19.4 L 168.7,17.9 L 178.2,20.2 L 187.8,21.5 L 197.3,18.1 L 206.9,17.8 L 216.4,20.7 L 226.0,19.9 L 235.5,17.5 L 245.1,19.2 L 254.6,21.4 L 264.2,19.5 L 273.7,17.8 L 283.3,20.1 L 292.8,21.2 L 302.4,18.5 L 311.9,17.9 L 321.5,20.8 L 331.0,19.6 L 340.6,17.4 L 350.1,19.7 L 359.7,21.1 L 369.2,19.2 L 378.8,17.8 L 388.3,20.4 L 397.9,21.3 L 407.4,18.6 L 417.0,17.7 L 426.5,20.9 L 436.1,19.4 L 445.6,17.5 L 455.2,19.8 L 464.7,21.2 L 474.3,19.1 L 483.8,17.9 L 493.4,20.5 L 502.9,21.4 L 512.5,18.8 L 522.0,17.6 L 531.6,20.7 L 541.1,19.5 L 550.7,17.4 L 560.2,19.9 L 569.8,21.3 L 579.3,19.2 L 588.9,17.8 L 598.4,20.6 L 608.0,21.1 L 617.5,18.7 L 627.1,17.8 L 636.6,20.8 L 646.2,19.3 L 655.7,17.5 L 665.3,20.0 L 674.8,21.2 L 684.4,19.0 L 693.9,17.9 L 703.5,20.7 L 713.0,21.3 L 722.6,18.9 L 732.1,17.6 L 741.7,20.5 L 751.2,19.4 L 760.8,17.5 L 763.5,23.5 L 765.5,33.2 L 762.8,42.8 L 764.4,52.5 L 762.1,62.1 L 765.2,71.8 L 763.5,81.4 L 764.9,91.1 L 762.3,100.7 L 764.7,110.4 L 763.1,120.0 L 765.4,129.7 L 762.8,139.3 L 764.2,149.0 L 762.5,158.6 L 765.1,168.3 L 763.4,177.9 L 764.8,187.6 L 762.2,197.2 L 764.6,206.9 L 763.0,216.5 L 765.3,226.2 L 762.7,235.8 L 764.1,245.5 L 762.4,255.1 L 765.0,264.8 L 763.3,274.4 L 764.7,284.1 L 762.1,293.7 L 764.5,303.4 L 762.9,313.0 L 765.2,322.7 L 762.6,332.3 L 764.0,342.0 L 762.3,351.6 L 764.9,361.3 L 763.2,370.9 L 764.6,380.6 L 762.0,390.2 L 764.4,399.9 L 762.8,409.5 L 763.0,420.5 L 752.8,421.5 L 743.2,419.8 L 733.7,422.2 L 724.1,420.4 L 714.6,418.8 L 705.0,421.9 L 695.5,420.2 L 685.9,418.9 L 676.4,422.1 L 666.8,420.5 L 657.3,418.6 L 647.7,421.8 L 638.2,420.3 L 628.6,418.7 L 619.1,422.0 L 609.5,420.4 L 600.0,418.8 L 590.4,421.9 L 580.9,420.2 L 571.3,418.9 L 561.8,422.2 L 552.2,420.1 L 542.7,418.7 L 533.1,421.8 L 523.6,420.3 L 514.0,418.8 L 504.5,422.1 L 494.9,420.4 L 485.4,418.6 L 475.8,421.9 L 466.3,420.2 L 456.7,418.8 L 447.2,422.0 L 437.6,420.3 L 428.1,418.9 L 418.5,422.2 L 409.0,420.1 L 399.4,418.6 L 389.9,421.8 L 380.3,420.4 L 370.8,418.7 L 361.2,422.1 L 351.7,420.3 L 342.1,418.8 L 332.6,421.9 L 323.0,420.2 L 313.5,418.9 L 303.9,422.2 L 294.4,420.1 L 284.8,418.7 L 275.3,421.8 L 265.7,420.3 L 256.2,418.8 L 246.6,422.1 L 237.1,420.4 L 227.5,418.6 L 218.0,421.9 L 208.4,420.2 L 198.9,418.8 L 189.3,422.0 L 179.8,420.3 L 170.2,418.9 L 160.7,422.2 L 151.1,420.1 L 141.6,418.6 L 132.0,421.8 L 122.5,420.4 L 112.9,418.7 L 103.4,422.1 L 93.8,420.3 L 84.3,418.8 L 74.7,421.9 L 65.2,420.2 L 55.6,418.9 L 46.1,422.2 L 36.5,420.1 L 27.0,418.7 L 17.4,421.8 L 15.5,414.2 L 17.5,404.5 L 14.8,394.9 L 16.4,385.2 L 14.1,375.6 L 17.2,365.9 L 15.5,356.3 L 16.9,346.6 L 14.3,337.0 L 16.7,327.3 L 15.1,317.7 L 17.4,308.0 L 14.8,298.4 L 16.2,288.7 L 14.5,279.1 L 17.1,269.4 L 15.4,259.8 L 16.8,250.1 L 14.2,240.5 L 16.6,230.8 L 15.0,221.2 L 17.3,211.5 L 14.7,201.9 L 16.1,192.2 L 14.4,182.6 L 17.0,172.9 L 15.3,163.3 L 16.7,153.6 L 14.1,144.0 L 16.5,134.3 L 14.9,124.7 L 17.2,115.0 L 14.6,105.4 L 16.0,95.7 L 14.3,86.1 L 16.9,76.4 L 15.2,66.8 L 16.6,57.1 L 14.0,47.5 L 16.4,37.8 L 14.8,28.2 Z"/>
+        </defs>
+    </svg>
+    <section class="testimonials" id="testimonials">
             <div class="testimonials-ambient-glow glow-cyan"></div>
             <div class="testimonials-ambient-glow glow-purple"></div>
             <div class="container">
@@ -1351,9 +1352,9 @@
                                             </linearGradient>
                                         </defs>
                                         <!-- White Deckle Edge Torn Fibers -->
-                                        <path class="torn-fiber-path" d="M 12.0,15.5 L 21.4,12.5 L 31.0,14.8 L 40.5,13.2 L 50.1,16.5 L 59.6,15.2 L 69.2,12.8 L 78.7,14.9 L 88.3,16.1 L 97.8,13.4 L 107.4,14.7 L 116.9,17.2 L 126.5,15.1 L 136.0,13.5 L 145.6,16.8 L 155.1,15.4 L 164.7,13.9 L 174.2,16.2 L 183.8,17.5 L 193.3,14.1 L 202.9,13.8 L 212.4,16.7 L 222.0,15.9 L 231.5,13.5 L 241.1,15.2 L 250.6,17.4 L 260.2,15.5 L 269.7,13.8 L 279.3,16.1 L 288.8,17.2 L 298.4,14.5 L 307.9,13.9 L 317.5,16.8 L 327.0,15.6 L 336.6,13.4 L 346.1,15.7 L 355.7,17.1 L 365.2,15.2 L 374.8,13.8 L 384.3,16.4 L 393.9,17.3 L 403.4,14.6 L 413.0,13.7 L 422.5,16.9 L 432.1,15.4 L 441.6,13.5 L 451.2,15.8 L 460.7,17.2 L 470.3,15.1 L 479.8,13.9 L 489.4,16.5 L 498.9,17.4 L 508.5,14.8 L 518.0,13.6 L 527.6,16.7 L 537.1,15.5 L 546.7,13.4 L 556.2,15.9 L 565.8,17.3 L 575.3,15.2 L 584.9,13.8 L 594.4,16.6 L 604.0,17.1 L 613.5,14.7 L 623.1,13.8 L 632.6,16.8 L 642.2,15.3 L 651.7,13.5 L 661.3,16.0 L 670.8,17.2 L 680.4,15.0 L 689.9,13.9 L 699.5,16.7 L 709.0,17.3 L 718.6,14.9 L 728.1,13.6 L 737.7,16.5 L 747.2,15.4 L 756.8,13.5 L 768.0,15.0 L 767.2,21.5 L 769.5,31.2 L 766.8,40.8 L 768.4,50.5 L 766.1,60.1 L 769.2,69.8 L 767.5,79.4 L 768.9,89.1 L 766.3,98.7 L 768.7,108.4 L 767.1,118.0 L 769.4,127.7 L 766.8,137.3 L 768.2,147.0 L 766.5,156.6 L 769.1,166.3 L 767.4,175.9 L 768.8,185.6 L 766.2,195.2 L 768.6,204.9 L 767.0,214.5 L 769.3,224.2 L 766.7,233.8 L 768.1,243.5 L 766.4,253.1 L 769.0,262.8 L 767.3,272.4 L 768.7,282.1 L 766.1,291.7 L 768.5,301.4 L 766.9,311.0 L 769.2,320.7 L 766.6,330.3 L 768.0,340.0 L 766.3,349.6 L 768.9,359.3 L 767.2,368.9 L 768.6,378.6 L 766.0,388.2 L 768.4,397.9 L 766.8,407.5 L 769.1,417.2 L 767.0,425.5 L 756.8,426.5 L 747.2,424.8 L 737.7,427.2 L 728.1,425.4 L 718.6,423.8 L 709.0,426.9 L 699.5,425.2 L 689.9,423.9 L 680.4,427.1 L 670.8,425.5 L 661.3,423.6 L 651.7,426.8 L 642.2,425.3 L 632.6,423.7 L 623.1,427.0 L 613.5,425.4 L 604.0,423.8 L 594.4,426.9 L 584.9,425.2 L 575.3,423.9 L 565.8,427.2 L 556.2,425.1 L 546.7,423.7 L 537.1,426.8 L 527.6,425.3 L 518.0,423.8 L 508.5,427.1 L 498.9,425.4 L 489.4,423.6 L 479.8,426.9 L 470.3,425.2 L 460.7,423.8 L 451.2,427.0 L 441.6,425.3 L 432.1,423.9 L 422.5,427.2 L 413.0,425.1 L 403.4,423.6 L 393.9,426.8 L 384.3,425.4 L 374.8,423.7 L 365.2,427.1 L 355.7,425.3 L 346.1,423.8 L 336.6,426.9 L 327.0,425.2 L 317.5,423.9 L 307.9,427.2 L 298.4,425.1 L 288.8,423.7 L 279.3,426.8 L 269.7,425.3 L 260.2,423.8 L 250.6,427.1 L 241.1,425.4 L 231.5,423.6 L 222.0,426.9 L 212.4,425.2 L 202.9,423.8 L 193.3,427.0 L 183.8,425.3 L 174.2,423.9 L 164.7,427.2 L 155.1,425.1 L 145.6,423.6 L 136.0,426.8 L 126.5,425.4 L 116.9,423.7 L 107.4,427.1 L 97.8,425.3 L 88.3,423.8 L 78.7,426.9 L 69.2,425.2 L 59.6,423.9 L 50.1,427.2 L 40.5,425.1 L 31.0,423.7 L 21.4,426.8 L 12.0,424.5 L 11.2,417.2 L 13.5,407.5 L 10.8,397.9 L 12.4,388.2 L 10.1,378.6 L 13.2,368.9 L 11.5,359.3 L 12.9,349.6 L 10.3,340.0 L 12.7,330.3 L 11.1,320.7 L 13.4,311.0 L 10.8,301.4 L 12.2,291.7 L 10.5,282.1 L 13.1,272.4 L 11.4,262.8 L 12.8,253.1 L 10.2,243.5 L 12.6,233.8 L 11.0,224.2 L 13.3,214.5 L 10.7,204.9 L 12.1,195.2 L 10.4,185.6 L 13.0,175.9 L 11.3,166.3 L 12.7,156.6 L 10.1,147.0 L 12.5,137.3 L 10.9,127.7 L 13.2,118.0 L 10.6,108.4 L 12.0,98.7 L 10.3,89.1 L 12.9,79.4 L 11.2,69.8 L 12.6,60.1 L 10.0,50.5 L 12.4,40.8 L 10.8,31.2 L 13.1,21.5 Z"/>
+                                        <use href="#shared-torn-fiber" class="torn-fiber-path"/>
                                         <!-- Paper Main Body -->
-                                        <path class="torn-body-path" fill="url(#paperGrad0)" d="M 16.0,19.5 L 25.4,16.5 L 35.0,18.8 L 44.5,17.2 L 54.1,20.5 L 63.6,19.2 L 73.2,16.8 L 82.7,18.9 L 92.3,20.1 L 101.8,17.4 L 111.4,18.7 L 120.9,21.2 L 130.5,19.1 L 140.0,17.5 L 149.6,20.8 L 159.1,19.4 L 168.7,17.9 L 178.2,20.2 L 187.8,21.5 L 197.3,18.1 L 206.9,17.8 L 216.4,20.7 L 226.0,19.9 L 235.5,17.5 L 245.1,19.2 L 254.6,21.4 L 264.2,19.5 L 273.7,17.8 L 283.3,20.1 L 292.8,21.2 L 302.4,18.5 L 311.9,17.9 L 321.5,20.8 L 331.0,19.6 L 340.6,17.4 L 350.1,19.7 L 359.7,21.1 L 369.2,19.2 L 378.8,17.8 L 388.3,20.4 L 397.9,21.3 L 407.4,18.6 L 417.0,17.7 L 426.5,20.9 L 436.1,19.4 L 445.6,17.5 L 455.2,19.8 L 464.7,21.2 L 474.3,19.1 L 483.8,17.9 L 493.4,20.5 L 502.9,21.4 L 512.5,18.8 L 522.0,17.6 L 531.6,20.7 L 541.1,19.5 L 550.7,17.4 L 560.2,19.9 L 569.8,21.3 L 579.3,19.2 L 588.9,17.8 L 598.4,20.6 L 608.0,21.1 L 617.5,18.7 L 627.1,17.8 L 636.6,20.8 L 646.2,19.3 L 655.7,17.5 L 665.3,20.0 L 674.8,21.2 L 684.4,19.0 L 693.9,17.9 L 703.5,20.7 L 713.0,21.3 L 722.6,18.9 L 732.1,17.6 L 741.7,20.5 L 751.2,19.4 L 760.8,17.5 L 763.5,23.5 L 765.5,33.2 L 762.8,42.8 L 764.4,52.5 L 762.1,62.1 L 765.2,71.8 L 763.5,81.4 L 764.9,91.1 L 762.3,100.7 L 764.7,110.4 L 763.1,120.0 L 765.4,129.7 L 762.8,139.3 L 764.2,149.0 L 762.5,158.6 L 765.1,168.3 L 763.4,177.9 L 764.8,187.6 L 762.2,197.2 L 764.6,206.9 L 763.0,216.5 L 765.3,226.2 L 762.7,235.8 L 764.1,245.5 L 762.4,255.1 L 765.0,264.8 L 763.3,274.4 L 764.7,284.1 L 762.1,293.7 L 764.5,303.4 L 762.9,313.0 L 765.2,322.7 L 762.6,332.3 L 764.0,342.0 L 762.3,351.6 L 764.9,361.3 L 763.2,370.9 L 764.6,380.6 L 762.0,390.2 L 764.4,399.9 L 762.8,409.5 L 763.0,420.5 L 752.8,421.5 L 743.2,419.8 L 733.7,422.2 L 724.1,420.4 L 714.6,418.8 L 705.0,421.9 L 695.5,420.2 L 685.9,418.9 L 676.4,422.1 L 666.8,420.5 L 657.3,418.6 L 647.7,421.8 L 638.2,420.3 L 628.6,418.7 L 619.1,422.0 L 609.5,420.4 L 600.0,418.8 L 590.4,421.9 L 580.9,420.2 L 571.3,418.9 L 561.8,422.2 L 552.2,420.1 L 542.7,418.7 L 533.1,421.8 L 523.6,420.3 L 514.0,418.8 L 504.5,422.1 L 494.9,420.4 L 485.4,418.6 L 475.8,421.9 L 466.3,420.2 L 456.7,418.8 L 447.2,422.0 L 437.6,420.3 L 428.1,418.9 L 418.5,422.2 L 409.0,420.1 L 399.4,418.6 L 389.9,421.8 L 380.3,420.4 L 370.8,418.7 L 361.2,422.1 L 351.7,420.3 L 342.1,418.8 L 332.6,421.9 L 323.0,420.2 L 313.5,418.9 L 303.9,422.2 L 294.4,420.1 L 284.8,418.7 L 275.3,421.8 L 265.7,420.3 L 256.2,418.8 L 246.6,422.1 L 237.1,420.4 L 227.5,418.6 L 218.0,421.9 L 208.4,420.2 L 198.9,418.8 L 189.3,422.0 L 179.8,420.3 L 170.2,418.9 L 160.7,422.2 L 151.1,420.1 L 141.6,418.6 L 132.0,421.8 L 122.5,420.4 L 112.9,418.7 L 103.4,422.1 L 93.8,420.3 L 84.3,418.8 L 74.7,421.9 L 65.2,420.2 L 55.6,418.9 L 46.1,422.2 L 36.5,420.1 L 27.0,418.7 L 17.4,421.8 L 15.5,414.2 L 17.5,404.5 L 14.8,394.9 L 16.4,385.2 L 14.1,375.6 L 17.2,365.9 L 15.5,356.3 L 16.9,346.6 L 14.3,337.0 L 16.7,327.3 L 15.1,317.7 L 17.4,308.0 L 14.8,298.4 L 16.2,288.7 L 14.5,279.1 L 17.1,269.4 L 15.4,259.8 L 16.8,250.1 L 14.2,240.5 L 16.6,230.8 L 15.0,221.2 L 17.3,211.5 L 14.7,201.9 L 16.1,192.2 L 14.4,182.6 L 17.0,172.9 L 15.3,163.3 L 16.7,153.6 L 14.1,144.0 L 16.5,134.3 L 14.9,124.7 L 17.2,115.0 L 14.6,105.4 L 16.0,95.7 L 14.3,86.1 L 16.9,76.4 L 15.2,66.8 L 16.6,57.1 L 14.0,47.5 L 16.4,37.8 L 14.8,28.2 Z"/>
+                                        <use href="#shared-torn-body" class="torn-body-path" fill="url(#paperGrad0)"/>
                                     </svg>
                                 </div>
 
@@ -1423,9 +1424,9 @@
                                             </linearGradient>
                                         </defs>
                                         <!-- White Deckle Edge Torn Fibers -->
-                                        <path class="torn-fiber-path" d="M 12.0,15.5 L 21.4,12.5 L 31.0,14.8 L 40.5,13.2 L 50.1,16.5 L 59.6,15.2 L 69.2,12.8 L 78.7,14.9 L 88.3,16.1 L 97.8,13.4 L 107.4,14.7 L 116.9,17.2 L 126.5,15.1 L 136.0,13.5 L 145.6,16.8 L 155.1,15.4 L 164.7,13.9 L 174.2,16.2 L 183.8,17.5 L 193.3,14.1 L 202.9,13.8 L 212.4,16.7 L 222.0,15.9 L 231.5,13.5 L 241.1,15.2 L 250.6,17.4 L 260.2,15.5 L 269.7,13.8 L 279.3,16.1 L 288.8,17.2 L 298.4,14.5 L 307.9,13.9 L 317.5,16.8 L 327.0,15.6 L 336.6,13.4 L 346.1,15.7 L 355.7,17.1 L 365.2,15.2 L 374.8,13.8 L 384.3,16.4 L 393.9,17.3 L 403.4,14.6 L 413.0,13.7 L 422.5,16.9 L 432.1,15.4 L 441.6,13.5 L 451.2,15.8 L 460.7,17.2 L 470.3,15.1 L 479.8,13.9 L 489.4,16.5 L 498.9,17.4 L 508.5,14.8 L 518.0,13.6 L 527.6,16.7 L 537.1,15.5 L 546.7,13.4 L 556.2,15.9 L 565.8,17.3 L 575.3,15.2 L 584.9,13.8 L 594.4,16.6 L 604.0,17.1 L 613.5,14.7 L 623.1,13.8 L 632.6,16.8 L 642.2,15.3 L 651.7,13.5 L 661.3,16.0 L 670.8,17.2 L 680.4,15.0 L 689.9,13.9 L 699.5,16.7 L 709.0,17.3 L 718.6,14.9 L 728.1,13.6 L 737.7,16.5 L 747.2,15.4 L 756.8,13.5 L 768.0,15.0 L 767.2,21.5 L 769.5,31.2 L 766.8,40.8 L 768.4,50.5 L 766.1,60.1 L 769.2,69.8 L 767.5,79.4 L 768.9,89.1 L 766.3,98.7 L 768.7,108.4 L 767.1,118.0 L 769.4,127.7 L 766.8,137.3 L 768.2,147.0 L 766.5,156.6 L 769.1,166.3 L 767.4,175.9 L 768.8,185.6 L 766.2,195.2 L 768.6,204.9 L 767.0,214.5 L 769.3,224.2 L 766.7,233.8 L 768.1,243.5 L 766.4,253.1 L 769.0,262.8 L 767.3,272.4 L 768.7,282.1 L 766.1,291.7 L 768.5,301.4 L 766.9,311.0 L 769.2,320.7 L 766.6,330.3 L 768.0,340.0 L 766.3,349.6 L 768.9,359.3 L 767.2,368.9 L 768.6,378.6 L 766.0,388.2 L 768.4,397.9 L 766.8,407.5 L 769.1,417.2 L 767.0,425.5 L 756.8,426.5 L 747.2,424.8 L 737.7,427.2 L 728.1,425.4 L 718.6,423.8 L 709.0,426.9 L 699.5,425.2 L 689.9,423.9 L 680.4,427.1 L 670.8,425.5 L 661.3,423.6 L 651.7,426.8 L 642.2,425.3 L 632.6,423.7 L 623.1,427.0 L 613.5,425.4 L 604.0,423.8 L 594.4,426.9 L 584.9,425.2 L 575.3,423.9 L 565.8,427.2 L 556.2,425.1 L 546.7,423.7 L 537.1,426.8 L 527.6,425.3 L 518.0,423.8 L 508.5,427.1 L 498.9,425.4 L 489.4,423.6 L 479.8,426.9 L 470.3,425.2 L 460.7,423.8 L 451.2,427.0 L 441.6,425.3 L 432.1,423.9 L 422.5,427.2 L 413.0,425.1 L 403.4,423.6 L 393.9,426.8 L 384.3,425.4 L 374.8,423.7 L 365.2,427.1 L 355.7,425.3 L 346.1,423.8 L 336.6,426.9 L 327.0,425.2 L 317.5,423.9 L 307.9,427.2 L 298.4,425.1 L 288.8,423.7 L 279.3,426.8 L 269.7,425.3 L 260.2,423.8 L 250.6,427.1 L 241.1,425.4 L 231.5,423.6 L 222.0,426.9 L 212.4,425.2 L 202.9,423.8 L 193.3,427.0 L 183.8,425.3 L 174.2,423.9 L 164.7,427.2 L 155.1,425.1 L 145.6,423.6 L 136.0,426.8 L 126.5,425.4 L 116.9,423.7 L 107.4,427.1 L 97.8,425.3 L 88.3,423.8 L 78.7,426.9 L 69.2,425.2 L 59.6,423.9 L 50.1,427.2 L 40.5,425.1 L 31.0,423.7 L 21.4,426.8 L 12.0,424.5 L 11.2,417.2 L 13.5,407.5 L 10.8,397.9 L 12.4,388.2 L 10.1,378.6 L 13.2,368.9 L 11.5,359.3 L 12.9,349.6 L 10.3,340.0 L 12.7,330.3 L 11.1,320.7 L 13.4,311.0 L 10.8,301.4 L 12.2,291.7 L 10.5,282.1 L 13.1,272.4 L 11.4,262.8 L 12.8,253.1 L 10.2,243.5 L 12.6,233.8 L 11.0,224.2 L 13.3,214.5 L 10.7,204.9 L 12.1,195.2 L 10.4,185.6 L 13.0,175.9 L 11.3,166.3 L 12.7,156.6 L 10.1,147.0 L 12.5,137.3 L 10.9,127.7 L 13.2,118.0 L 10.6,108.4 L 12.0,98.7 L 10.3,89.1 L 12.9,79.4 L 11.2,69.8 L 12.6,60.1 L 10.0,50.5 L 12.4,40.8 L 10.8,31.2 L 13.1,21.5 Z"/>
+                                        <use href="#shared-torn-fiber" class="torn-fiber-path"/>
                                         <!-- Paper Main Body -->
-                                        <path class="torn-body-path" fill="url(#paperGrad1)" d="M 16.0,19.5 L 25.4,16.5 L 35.0,18.8 L 44.5,17.2 L 54.1,20.5 L 63.6,19.2 L 73.2,16.8 L 82.7,18.9 L 92.3,20.1 L 101.8,17.4 L 111.4,18.7 L 120.9,21.2 L 130.5,19.1 L 140.0,17.5 L 149.6,20.8 L 159.1,19.4 L 168.7,17.9 L 178.2,20.2 L 187.8,21.5 L 197.3,18.1 L 206.9,17.8 L 216.4,20.7 L 226.0,19.9 L 235.5,17.5 L 245.1,19.2 L 254.6,21.4 L 264.2,19.5 L 273.7,17.8 L 283.3,20.1 L 292.8,21.2 L 302.4,18.5 L 311.9,17.9 L 321.5,20.8 L 331.0,19.6 L 340.6,17.4 L 350.1,19.7 L 359.7,21.1 L 369.2,19.2 L 378.8,17.8 L 388.3,20.4 L 397.9,21.3 L 407.4,18.6 L 417.0,17.7 L 426.5,20.9 L 436.1,19.4 L 445.6,17.5 L 455.2,19.8 L 464.7,21.2 L 474.3,19.1 L 483.8,17.9 L 493.4,20.5 L 502.9,21.4 L 512.5,18.8 L 522.0,17.6 L 531.6,20.7 L 541.1,19.5 L 550.7,17.4 L 560.2,19.9 L 569.8,21.3 L 579.3,19.2 L 588.9,17.8 L 598.4,20.6 L 608.0,21.1 L 617.5,18.7 L 627.1,17.8 L 636.6,20.8 L 646.2,19.3 L 655.7,17.5 L 665.3,20.0 L 674.8,21.2 L 684.4,19.0 L 693.9,17.9 L 703.5,20.7 L 713.0,21.3 L 722.6,18.9 L 732.1,17.6 L 741.7,20.5 L 751.2,19.4 L 760.8,17.5 L 763.5,23.5 L 765.5,33.2 L 762.8,42.8 L 764.4,52.5 L 762.1,62.1 L 765.2,71.8 L 763.5,81.4 L 764.9,91.1 L 762.3,100.7 L 764.7,110.4 L 763.1,120.0 L 765.4,129.7 L 762.8,139.3 L 764.2,149.0 L 762.5,158.6 L 765.1,168.3 L 763.4,177.9 L 764.8,187.6 L 762.2,197.2 L 764.6,206.9 L 763.0,216.5 L 765.3,226.2 L 762.7,235.8 L 764.1,245.5 L 762.4,255.1 L 765.0,264.8 L 763.3,274.4 L 764.7,284.1 L 762.1,293.7 L 764.5,303.4 L 762.9,313.0 L 765.2,322.7 L 762.6,332.3 L 764.0,342.0 L 762.3,351.6 L 764.9,361.3 L 763.2,370.9 L 764.6,380.6 L 762.0,390.2 L 764.4,399.9 L 762.8,409.5 L 763.0,420.5 L 752.8,421.5 L 743.2,419.8 L 733.7,422.2 L 724.1,420.4 L 714.6,418.8 L 705.0,421.9 L 695.5,420.2 L 685.9,418.9 L 676.4,422.1 L 666.8,420.5 L 657.3,418.6 L 647.7,421.8 L 638.2,420.3 L 628.6,418.7 L 619.1,422.0 L 609.5,420.4 L 600.0,418.8 L 590.4,421.9 L 580.9,420.2 L 571.3,418.9 L 561.8,422.2 L 552.2,420.1 L 542.7,418.7 L 533.1,421.8 L 523.6,420.3 L 514.0,418.8 L 504.5,422.1 L 494.9,420.4 L 485.4,418.6 L 475.8,421.9 L 466.3,420.2 L 456.7,418.8 L 447.2,422.0 L 437.6,420.3 L 428.1,418.9 L 418.5,422.2 L 409.0,420.1 L 399.4,418.6 L 389.9,421.8 L 380.3,420.4 L 370.8,418.7 L 361.2,422.1 L 351.7,420.3 L 342.1,418.8 L 332.6,421.9 L 323.0,420.2 L 313.5,418.9 L 303.9,422.2 L 294.4,420.1 L 284.8,418.7 L 275.3,421.8 L 265.7,420.3 L 256.2,418.8 L 246.6,422.1 L 237.1,420.4 L 227.5,418.6 L 218.0,421.9 L 208.4,420.2 L 198.9,418.8 L 189.3,422.0 L 179.8,420.3 L 170.2,418.9 L 160.7,422.2 L 151.1,420.1 L 141.6,418.6 L 132.0,421.8 L 122.5,420.4 L 112.9,418.7 L 103.4,422.1 L 93.8,420.3 L 84.3,418.8 L 74.7,421.9 L 65.2,420.2 L 55.6,418.9 L 46.1,422.2 L 36.5,420.1 L 27.0,418.7 L 17.4,421.8 L 15.5,414.2 L 17.5,404.5 L 14.8,394.9 L 16.4,385.2 L 14.1,375.6 L 17.2,365.9 L 15.5,356.3 L 16.9,346.6 L 14.3,337.0 L 16.7,327.3 L 15.1,317.7 L 17.4,308.0 L 14.8,298.4 L 16.2,288.7 L 14.5,279.1 L 17.1,269.4 L 15.4,259.8 L 16.8,250.1 L 14.2,240.5 L 16.6,230.8 L 15.0,221.2 L 17.3,211.5 L 14.7,201.9 L 16.1,192.2 L 14.4,182.6 L 17.0,172.9 L 15.3,163.3 L 16.7,153.6 L 14.1,144.0 L 16.5,134.3 L 14.9,124.7 L 17.2,115.0 L 14.6,105.4 L 16.0,95.7 L 14.3,86.1 L 16.9,76.4 L 15.2,66.8 L 16.6,57.1 L 14.0,47.5 L 16.4,37.8 L 14.8,28.2 Z"/>
+                                        <use href="#shared-torn-body" class="torn-body-path" fill="url(#paperGrad1)"/>
                                     </svg>
                                 </div>
 
@@ -1488,8 +1489,8 @@
                                                 <stop offset="100%" stop-color="#eeeeea"/>
                                             </linearGradient>
                                         </defs>
-                                        <path class="torn-fiber-path" d="M 12.0,15.5 L 21.4,12.5 L 31.0,14.8 L 40.5,13.2 L 50.1,16.5 L 59.6,15.2 L 69.2,12.8 L 78.7,14.9 L 88.3,16.1 L 97.8,13.4 L 107.4,14.7 L 116.9,17.2 L 126.5,15.1 L 136.0,13.5 L 145.6,16.8 L 155.1,15.4 L 164.7,13.9 L 174.2,16.2 L 183.8,17.5 L 193.3,14.1 L 202.9,13.8 L 212.4,16.7 L 222.0,15.9 L 231.5,13.5 L 241.1,15.2 L 250.6,17.4 L 260.2,15.5 L 269.7,13.8 L 279.3,16.1 L 288.8,17.2 L 298.4,14.5 L 307.9,13.9 L 317.5,16.8 L 327.0,15.6 L 336.6,13.4 L 346.1,15.7 L 355.7,17.1 L 365.2,15.2 L 374.8,13.8 L 384.3,16.4 L 393.9,17.3 L 403.4,14.6 L 413.0,13.7 L 422.5,16.9 L 432.1,15.4 L 441.6,13.5 L 451.2,15.8 L 460.7,17.2 L 470.3,15.1 L 479.8,13.9 L 489.4,16.5 L 498.9,17.4 L 508.5,14.8 L 518.0,13.6 L 527.6,16.7 L 537.1,15.5 L 546.7,13.4 L 556.2,15.9 L 565.8,17.3 L 575.3,15.2 L 584.9,13.8 L 594.4,16.6 L 604.0,17.1 L 613.5,14.7 L 623.1,13.8 L 632.6,16.8 L 642.2,15.3 L 651.7,13.5 L 661.3,16.0 L 670.8,17.2 L 680.4,15.0 L 689.9,13.9 L 699.5,16.7 L 709.0,17.3 L 718.6,14.9 L 728.1,13.6 L 737.7,16.5 L 747.2,15.4 L 756.8,13.5 L 768.0,15.0 L 767.2,21.5 L 769.5,31.2 L 766.8,40.8 L 768.4,50.5 L 766.1,60.1 L 769.2,69.8 L 767.5,79.4 L 768.9,89.1 L 766.3,98.7 L 768.7,108.4 L 767.1,118.0 L 769.4,127.7 L 766.8,137.3 L 768.2,147.0 L 766.5,156.6 L 769.1,166.3 L 767.4,175.9 L 768.8,185.6 L 766.2,195.2 L 768.6,204.9 L 767.0,214.5 L 769.3,224.2 L 766.7,233.8 L 768.1,243.5 L 766.4,253.1 L 769.0,262.8 L 767.3,272.4 L 768.7,282.1 L 766.1,291.7 L 768.5,301.4 L 766.9,311.0 L 769.2,320.7 L 766.6,330.3 L 768.0,340.0 L 766.3,349.6 L 768.9,359.3 L 767.2,368.9 L 768.6,378.6 L 766.0,388.2 L 768.4,397.9 L 766.8,407.5 L 769.1,417.2 L 767.0,425.5 L 756.8,426.5 L 747.2,424.8 L 737.7,427.2 L 728.1,425.4 L 718.6,423.8 L 709.0,426.9 L 699.5,425.2 L 689.9,423.9 L 680.4,427.1 L 670.8,425.5 L 661.3,423.6 L 651.7,426.8 L 642.2,425.3 L 632.6,423.7 L 623.1,427.0 L 613.5,425.4 L 604.0,423.8 L 594.4,426.9 L 584.9,425.2 L 575.3,423.9 L 565.8,427.2 L 556.2,425.1 L 546.7,423.7 L 537.1,426.8 L 527.6,425.3 L 518.0,423.8 L 508.5,427.1 L 498.9,425.4 L 489.4,423.6 L 479.8,426.9 L 470.3,425.2 L 460.7,423.8 L 451.2,427.0 L 441.6,425.3 L 432.1,423.9 L 422.5,427.2 L 413.0,425.1 L 403.4,423.6 L 393.9,426.8 L 384.3,425.4 L 374.8,423.7 L 365.2,427.1 L 355.7,425.3 L 346.1,423.8 L 336.6,426.9 L 327.0,425.2 L 317.5,423.9 L 307.9,427.2 L 298.4,425.1 L 288.8,423.7 L 279.3,426.8 L 269.7,425.3 L 260.2,423.8 L 250.6,427.1 L 241.1,425.4 L 231.5,423.6 L 222.0,426.9 L 212.4,425.2 L 202.9,423.8 L 193.3,427.0 L 183.8,425.3 L 174.2,423.9 L 164.7,427.2 L 155.1,425.1 L 145.6,423.6 L 136.0,426.8 L 126.5,425.4 L 116.9,423.7 L 107.4,427.1 L 97.8,425.3 L 88.3,423.8 L 78.7,426.9 L 69.2,425.2 L 59.6,423.9 L 50.1,427.2 L 40.5,425.1 L 31.0,423.7 L 21.4,426.8 L 12.0,424.5 L 11.2,417.2 L 13.5,407.5 L 10.8,397.9 L 12.4,388.2 L 10.1,378.6 L 13.2,368.9 L 11.5,359.3 L 12.9,349.6 L 10.3,340.0 L 12.7,330.3 L 11.1,320.7 L 13.4,311.0 L 10.8,301.4 L 12.2,291.7 L 10.5,282.1 L 13.1,272.4 L 11.4,262.8 L 12.8,253.1 L 10.2,243.5 L 12.6,233.8 L 11.0,224.2 L 13.3,214.5 L 10.7,204.9 L 12.1,195.2 L 10.4,185.6 L 13.0,175.9 L 11.3,166.3 L 12.7,156.6 L 10.1,147.0 L 12.5,137.3 L 10.9,127.7 L 13.2,118.0 L 10.6,108.4 L 12.0,98.7 L 10.3,89.1 L 12.9,79.4 L 11.2,69.8 L 12.6,60.1 L 10.0,50.5 L 12.4,40.8 L 10.8,31.2 L 13.1,21.5 Z"/>
-                                        <path class="torn-body-path" fill="url(#paperGrad2)" d="M 16.0,19.5 L 25.4,16.5 L 35.0,18.8 L 44.5,17.2 L 54.1,20.5 L 63.6,19.2 L 73.2,16.8 L 82.7,18.9 L 92.3,20.1 L 101.8,17.4 L 111.4,18.7 L 120.9,21.2 L 130.5,19.1 L 140.0,17.5 L 149.6,20.8 L 159.1,19.4 L 168.7,17.9 L 178.2,20.2 L 187.8,21.5 L 197.3,18.1 L 206.9,17.8 L 216.4,20.7 L 226.0,19.9 L 235.5,17.5 L 245.1,19.2 L 254.6,21.4 L 264.2,19.5 L 273.7,17.8 L 283.3,20.1 L 292.8,21.2 L 302.4,18.5 L 311.9,17.9 L 321.5,20.8 L 331.0,19.6 L 340.6,17.4 L 350.1,19.7 L 359.7,21.1 L 369.2,19.2 L 378.8,17.8 L 388.3,20.4 L 397.9,21.3 L 407.4,18.6 L 417.0,17.7 L 426.5,20.9 L 436.1,19.4 L 445.6,17.5 L 455.2,19.8 L 464.7,21.2 L 474.3,19.1 L 483.8,17.9 L 493.4,20.5 L 502.9,21.4 L 512.5,18.8 L 522.0,17.6 L 531.6,20.7 L 541.1,19.5 L 550.7,17.4 L 560.2,19.9 L 569.8,21.3 L 579.3,19.2 L 588.9,17.8 L 598.4,20.6 L 608.0,21.1 L 617.5,18.7 L 627.1,17.8 L 636.6,20.8 L 646.2,19.3 L 655.7,17.5 L 665.3,20.0 L 674.8,21.2 L 684.4,19.0 L 693.9,17.9 L 703.5,20.7 L 713.0,21.3 L 722.6,18.9 L 732.1,17.6 L 741.7,20.5 L 751.2,19.4 L 760.8,17.5 L 763.5,23.5 L 765.5,33.2 L 762.8,42.8 L 764.4,52.5 L 762.1,62.1 L 765.2,71.8 L 763.5,81.4 L 764.9,91.1 L 762.3,100.7 L 764.7,110.4 L 763.1,120.0 L 765.4,129.7 L 762.8,139.3 L 764.2,149.0 L 762.5,158.6 L 765.1,168.3 L 763.4,177.9 L 764.8,187.6 L 762.2,197.2 L 764.6,206.9 L 763.0,216.5 L 765.3,226.2 L 762.7,235.8 L 764.1,245.5 L 762.4,255.1 L 765.0,264.8 L 763.3,274.4 L 764.7,284.1 L 762.1,293.7 L 764.5,303.4 L 762.9,313.0 L 765.2,322.7 L 762.6,332.3 L 764.0,342.0 L 762.3,351.6 L 764.9,361.3 L 763.2,370.9 L 764.6,380.6 L 762.0,390.2 L 764.4,399.9 L 762.8,409.5 L 763.0,420.5 L 752.8,421.5 L 743.2,419.8 L 733.7,422.2 L 724.1,420.4 L 714.6,418.8 L 705.0,421.9 L 695.5,420.2 L 685.9,418.9 L 676.4,422.1 L 666.8,420.5 L 657.3,418.6 L 647.7,421.8 L 638.2,420.3 L 628.6,418.7 L 619.1,422.0 L 609.5,420.4 L 600.0,418.8 L 590.4,421.9 L 580.9,420.2 L 571.3,418.9 L 561.8,422.2 L 552.2,420.1 L 542.7,418.7 L 533.1,421.8 L 523.6,420.3 L 514.0,418.8 L 504.5,422.1 L 494.9,420.4 L 485.4,418.6 L 475.8,421.9 L 466.3,420.2 L 456.7,418.8 L 447.2,422.0 L 437.6,420.3 L 428.1,418.9 L 418.5,422.2 L 409.0,420.1 L 399.4,418.6 L 389.9,421.8 L 380.3,420.4 L 370.8,418.7 L 361.2,422.1 L 351.7,420.3 L 342.1,418.8 L 332.6,421.9 L 323.0,420.2 L 313.5,418.9 L 303.9,422.2 L 294.4,420.1 L 284.8,418.7 L 275.3,421.8 L 265.7,420.3 L 256.2,418.8 L 246.6,422.1 L 237.1,420.4 L 227.5,418.6 L 218.0,421.9 L 208.4,420.2 L 198.9,418.8 L 189.3,422.0 L 179.8,420.3 L 170.2,418.9 L 160.7,422.2 L 151.1,420.1 L 141.6,418.6 L 132.0,421.8 L 122.5,420.4 L 112.9,418.7 L 103.4,422.1 L 93.8,420.3 L 84.3,418.8 L 74.7,421.9 L 65.2,420.2 L 55.6,418.9 L 46.1,422.2 L 36.5,420.1 L 27.0,418.7 L 17.4,421.8 L 15.5,414.2 L 17.5,404.5 L 14.8,394.9 L 16.4,385.2 L 14.1,375.6 L 17.2,365.9 L 15.5,356.3 L 16.9,346.6 L 14.3,337.0 L 16.7,327.3 L 15.1,317.7 L 17.4,308.0 L 14.8,298.4 L 16.2,288.7 L 14.5,279.1 L 17.1,269.4 L 15.4,259.8 L 16.8,250.1 L 14.2,240.5 L 16.6,230.8 L 15.0,221.2 L 17.3,211.5 L 14.7,201.9 L 16.1,192.2 L 14.4,182.6 L 17.0,172.9 L 15.3,163.3 L 16.7,153.6 L 14.1,144.0 L 16.5,134.3 L 14.9,124.7 L 17.2,115.0 L 14.6,105.4 L 16.0,95.7 L 14.3,86.1 L 16.9,76.4 L 15.2,66.8 L 16.6,57.1 L 14.0,47.5 L 16.4,37.8 L 14.8,28.2 Z"/>
+                                        <use href="#shared-torn-fiber" class="torn-fiber-path"/>
+                                        <use href="#shared-torn-body" class="torn-body-path" fill="url(#paperGrad2)"/>
                                     </svg>
                                 </div>
 
@@ -1540,8 +1541,8 @@
                                                 <stop offset="100%" stop-color="#eeeeea"/>
                                             </linearGradient>
                                         </defs>
-                                        <path class="torn-fiber-path" d="M 12.0,15.5 L 21.4,12.5 L 31.0,14.8 L 40.5,13.2 L 50.1,16.5 L 59.6,15.2 L 69.2,12.8 L 78.7,14.9 L 88.3,16.1 L 97.8,13.4 L 107.4,14.7 L 116.9,17.2 L 126.5,15.1 L 136.0,13.5 L 145.6,16.8 L 155.1,15.4 L 164.7,13.9 L 174.2,16.2 L 183.8,17.5 L 193.3,14.1 L 202.9,13.8 L 212.4,16.7 L 222.0,15.9 L 231.5,13.5 L 241.1,15.2 L 250.6,17.4 L 260.2,15.5 L 269.7,13.8 L 279.3,16.1 L 288.8,17.2 L 298.4,14.5 L 307.9,13.9 L 317.5,16.8 L 327.0,15.6 L 336.6,13.4 L 346.1,15.7 L 355.7,17.1 L 365.2,15.2 L 374.8,13.8 L 384.3,16.4 L 393.9,17.3 L 403.4,14.6 L 413.0,13.7 L 422.5,16.9 L 432.1,15.4 L 441.6,13.5 L 451.2,15.8 L 460.7,17.2 L 470.3,15.1 L 479.8,13.9 L 489.4,16.5 L 498.9,17.4 L 508.5,14.8 L 518.0,13.6 L 527.6,16.7 L 537.1,15.5 L 546.7,13.4 L 556.2,15.9 L 565.8,17.3 L 575.3,15.2 L 584.9,13.8 L 594.4,16.6 L 604.0,17.1 L 613.5,14.7 L 623.1,13.8 L 632.6,16.8 L 642.2,15.3 L 651.7,13.5 L 661.3,16.0 L 670.8,17.2 L 680.4,15.0 L 689.9,13.9 L 699.5,16.7 L 709.0,17.3 L 718.6,14.9 L 728.1,13.6 L 737.7,16.5 L 747.2,15.4 L 756.8,13.5 L 768.0,15.0 L 767.2,21.5 L 769.5,31.2 L 766.8,40.8 L 768.4,50.5 L 766.1,60.1 L 769.2,69.8 L 767.5,79.4 L 768.9,89.1 L 766.3,98.7 L 768.7,108.4 L 767.1,118.0 L 769.4,127.7 L 766.8,137.3 L 768.2,147.0 L 766.5,156.6 L 769.1,166.3 L 767.4,175.9 L 768.8,185.6 L 766.2,195.2 L 768.6,204.9 L 767.0,214.5 L 769.3,224.2 L 766.7,233.8 L 768.1,243.5 L 766.4,253.1 L 769.0,262.8 L 767.3,272.4 L 768.7,282.1 L 766.1,291.7 L 768.5,301.4 L 766.9,311.0 L 769.2,320.7 L 766.6,330.3 L 768.0,340.0 L 766.3,349.6 L 768.9,359.3 L 767.2,368.9 L 768.6,378.6 L 766.0,388.2 L 768.4,397.9 L 766.8,407.5 L 769.1,417.2 L 767.0,425.5 L 756.8,426.5 L 747.2,424.8 L 737.7,427.2 L 728.1,425.4 L 718.6,423.8 L 709.0,426.9 L 699.5,425.2 L 689.9,423.9 L 680.4,427.1 L 670.8,425.5 L 661.3,423.6 L 651.7,426.8 L 642.2,425.3 L 632.6,423.7 L 623.1,427.0 L 613.5,425.4 L 604.0,423.8 L 594.4,426.9 L 584.9,425.2 L 575.3,423.9 L 565.8,427.2 L 556.2,425.1 L 546.7,423.7 L 537.1,426.8 L 527.6,425.3 L 518.0,423.8 L 508.5,427.1 L 498.9,425.4 L 489.4,423.6 L 479.8,426.9 L 470.3,425.2 L 460.7,423.8 L 451.2,427.0 L 441.6,425.3 L 432.1,423.9 L 422.5,427.2 L 413.0,425.1 L 403.4,423.6 L 393.9,426.8 L 384.3,425.4 L 374.8,423.7 L 365.2,427.1 L 355.7,425.3 L 346.1,423.8 L 336.6,426.9 L 327.0,425.2 L 317.5,423.9 L 307.9,427.2 L 298.4,425.1 L 288.8,423.7 L 279.3,426.8 L 269.7,425.3 L 260.2,423.8 L 250.6,427.1 L 241.1,425.4 L 231.5,423.6 L 222.0,426.9 L 212.4,425.2 L 202.9,423.8 L 193.3,427.0 L 183.8,425.3 L 174.2,423.9 L 164.7,427.2 L 155.1,425.1 L 145.6,423.6 L 136.0,426.8 L 126.5,425.4 L 116.9,423.7 L 107.4,427.1 L 97.8,425.3 L 88.3,423.8 L 78.7,426.9 L 69.2,425.2 L 59.6,423.9 L 50.1,427.2 L 40.5,425.1 L 31.0,423.7 L 21.4,426.8 L 12.0,424.5 L 11.2,417.2 L 13.5,407.5 L 10.8,397.9 L 12.4,388.2 L 10.1,378.6 L 13.2,368.9 L 11.5,359.3 L 12.9,349.6 L 10.3,340.0 L 12.7,330.3 L 11.1,320.7 L 13.4,311.0 L 10.8,301.4 L 12.2,291.7 L 10.5,282.1 L 13.1,272.4 L 11.4,262.8 L 12.8,253.1 L 10.2,243.5 L 12.6,233.8 L 11.0,224.2 L 13.3,214.5 L 10.7,204.9 L 12.1,195.2 L 10.4,185.6 L 13.0,175.9 L 11.3,166.3 L 12.7,156.6 L 10.1,147.0 L 12.5,137.3 L 10.9,127.7 L 13.2,118.0 L 10.6,108.4 L 12.0,98.7 L 10.3,89.1 L 12.9,79.4 L 11.2,69.8 L 12.6,60.1 L 10.0,50.5 L 12.4,40.8 L 10.8,31.2 L 13.1,21.5 Z"/>
-                                        <path class="torn-body-path" fill="url(#paperGrad3)" d="M 16.0,19.5 L 25.4,16.5 L 35.0,18.8 L 44.5,17.2 L 54.1,20.5 L 63.6,19.2 L 73.2,16.8 L 82.7,18.9 L 92.3,20.1 L 101.8,17.4 L 111.4,18.7 L 120.9,21.2 L 130.5,19.1 L 140.0,17.5 L 149.6,20.8 L 159.1,19.4 L 168.7,17.9 L 178.2,20.2 L 187.8,21.5 L 197.3,18.1 L 206.9,17.8 L 216.4,20.7 L 226.0,19.9 L 235.5,17.5 L 245.1,19.2 L 254.6,21.4 L 264.2,19.5 L 273.7,17.8 L 283.3,20.1 L 292.8,21.2 L 302.4,18.5 L 311.9,17.9 L 321.5,20.8 L 331.0,19.6 L 340.6,17.4 L 350.1,19.7 L 359.7,21.1 L 369.2,19.2 L 378.8,17.8 L 388.3,20.4 L 397.9,21.3 L 407.4,18.6 L 417.0,17.7 L 426.5,20.9 L 436.1,19.4 L 445.6,17.5 L 455.2,19.8 L 464.7,21.2 L 474.3,19.1 L 483.8,17.9 L 493.4,20.5 L 502.9,21.4 L 512.5,18.8 L 522.0,17.6 L 531.6,20.7 L 541.1,19.5 L 550.7,17.4 L 560.2,19.9 L 569.8,21.3 L 579.3,19.2 L 588.9,17.8 L 598.4,20.6 L 608.0,21.1 L 617.5,18.7 L 627.1,17.8 L 636.6,20.8 L 646.2,19.3 L 655.7,17.5 L 665.3,20.0 L 674.8,21.2 L 684.4,19.0 L 693.9,17.9 L 703.5,20.7 L 713.0,21.3 L 722.6,18.9 L 732.1,17.6 L 741.7,20.5 L 751.2,19.4 L 760.8,17.5 L 763.5,23.5 L 765.5,33.2 L 762.8,42.8 L 764.4,52.5 L 762.1,62.1 L 765.2,71.8 L 763.5,81.4 L 764.9,91.1 L 762.3,100.7 L 764.7,110.4 L 763.1,120.0 L 765.4,129.7 L 762.8,139.3 L 764.2,149.0 L 762.5,158.6 L 765.1,168.3 L 763.4,177.9 L 764.8,187.6 L 762.2,197.2 L 764.6,206.9 L 763.0,216.5 L 765.3,226.2 L 762.7,235.8 L 764.1,245.5 L 762.4,255.1 L 765.0,264.8 L 763.3,274.4 L 764.7,284.1 L 762.1,293.7 L 764.5,303.4 L 762.9,313.0 L 765.2,322.7 L 762.6,332.3 L 764.0,342.0 L 762.3,351.6 L 764.9,361.3 L 763.2,370.9 L 764.6,380.6 L 762.0,390.2 L 764.4,399.9 L 762.8,409.5 L 763.0,420.5 L 752.8,421.5 L 743.2,419.8 L 733.7,422.2 L 724.1,420.4 L 714.6,418.8 L 705.0,421.9 L 695.5,420.2 L 685.9,418.9 L 676.4,422.1 L 666.8,420.5 L 657.3,418.6 L 647.7,421.8 L 638.2,420.3 L 628.6,418.7 L 619.1,422.0 L 609.5,420.4 L 600.0,418.8 L 590.4,421.9 L 580.9,420.2 L 571.3,418.9 L 561.8,422.2 L 552.2,420.1 L 542.7,418.7 L 533.1,421.8 L 523.6,420.3 L 514.0,418.8 L 504.5,422.1 L 494.9,420.4 L 485.4,418.6 L 475.8,421.9 L 466.3,420.2 L 456.7,418.8 L 447.2,422.0 L 437.6,420.3 L 428.1,418.9 L 418.5,422.2 L 409.0,420.1 L 399.4,418.6 L 389.9,421.8 L 380.3,420.4 L 370.8,418.7 L 361.2,422.1 L 351.7,420.3 L 342.1,418.8 L 332.6,421.9 L 323.0,420.2 L 313.5,418.9 L 303.9,422.2 L 294.4,420.1 L 284.8,418.7 L 275.3,421.8 L 265.7,420.3 L 256.2,418.8 L 246.6,422.1 L 237.1,420.4 L 227.5,418.6 L 218.0,421.9 L 208.4,420.2 L 198.9,418.8 L 189.3,422.0 L 179.8,420.3 L 170.2,418.9 L 160.7,422.2 L 151.1,420.1 L 141.6,418.6 L 132.0,421.8 L 122.5,420.4 L 112.9,418.7 L 103.4,422.1 L 93.8,420.3 L 84.3,418.8 L 74.7,421.9 L 65.2,420.2 L 55.6,418.9 L 46.1,422.2 L 36.5,420.1 L 27.0,418.7 L 17.4,421.8 L 15.5,414.2 L 17.5,404.5 L 14.8,394.9 L 16.4,385.2 L 14.1,375.6 L 17.2,365.9 L 15.5,356.3 L 16.9,346.6 L 14.3,337.0 L 16.7,327.3 L 15.1,317.7 L 17.4,308.0 L 14.8,298.4 L 16.2,288.7 L 14.5,279.1 L 17.1,269.4 L 15.4,259.8 L 16.8,250.1 L 14.2,240.5 L 16.6,230.8 L 15.0,221.2 L 17.3,211.5 L 14.7,201.9 L 16.1,192.2 L 14.4,182.6 L 17.0,172.9 L 15.3,163.3 L 16.7,153.6 L 14.1,144.0 L 16.5,134.3 L 14.9,124.7 L 17.2,115.0 L 14.6,105.4 L 16.0,95.7 L 14.3,86.1 L 16.9,76.4 L 15.2,66.8 L 16.6,57.1 L 14.0,47.5 L 16.4,37.8 L 14.8,28.2 Z"/>
+                                        <use href="#shared-torn-fiber" class="torn-fiber-path"/>
+                                        <use href="#shared-torn-body" class="torn-body-path" fill="url(#paperGrad3)"/>
                                     </svg>
                                 </div>
 
@@ -1812,6 +1813,6 @@
     </footer>
 
     <!-- Scripts (deferred + minified: non-blocking render path) -->
-    <script src="script.min.js?v=3.9" defer></script>
+    <script src="script.min.js?v=4.0" defer></script>
 </body>
 </html>

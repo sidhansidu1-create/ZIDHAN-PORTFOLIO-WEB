@@ -62,11 +62,11 @@ body {
     line-height: 1.6;
     overflow-x: hidden;
     min-height: 100vh;
-    cursor: url('https://res.cloudinary.com/dwtfgjpcj/image/upload/w_36,h_36,c_fit/v1789036548/wand_iexn7m.png') 7 7, url('https://res.cloudinary.com/dwtfgjpcj/image/upload/v1789036548/wand_iexn7m.png') 7 7, auto;
+    cursor: url('https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_36,h_36,c_fit/v1789036548/wand_iexn7m.png') 7 7, auto;
 }
 
 a, button, .work-card, .filter-btn, .modal-close, .nav-links a, .logo, .search-toggle, .sound-toggle, .menu-toggle, .control-btn, .kibblix-btn, .btn, [role="button"] {
-    cursor: url('https://res.cloudinary.com/dwtfgjpcj/image/upload/w_36,h_36,c_fit/v1789036548/wand_iexn7m.png') 7 7, url('https://res.cloudinary.com/dwtfgjpcj/image/upload/v1789036548/wand_iexn7m.png') 7 7, pointer;
+    cursor: url('https://res.cloudinary.com/dwtfgjpcj/image/upload/f_auto,q_auto,w_36,h_36,c_fit/v1789036548/wand_iexn7m.png') 7 7, pointer;
 }
 
 /* Background Animated Glows */
@@ -84,36 +84,36 @@ a, button, .work-card, .filter-btn, .modal-close, .nav-links a, .logo, .search-t
 
 .glow-blob {
     position: absolute;
-    width: 700px;
-    height: 700px;
-    background: radial-gradient(circle, var(--accent-color) 0%, transparent 70%);
-    filter: blur(120px);
+    width: 820px;
+    height: 820px;
+    background: radial-gradient(circle, var(--accent-color) 0%, transparent 68%);
     border-radius: 50%;
-    opacity: 0.3;
+    opacity: 0.16;
+    contain: strict;
 }
 
 .blob-1 {
-    top: -10%;
-    left: -10%;
-    background: radial-gradient(circle, #00f5ff 0%, rgba(0, 245, 255, 0.4) 40%, transparent 70%);
+    top: -15%;
+    left: -12%;
+    background: radial-gradient(circle, rgba(0, 245, 255, 0.55) 0%, rgba(0, 245, 255, 0.18) 38%, transparent 68%);
     animation: moveBlob 25s infinite alternate ease-in-out;
 }
 
 .blob-2 {
-    bottom: -10%;
-    right: -10%;
-    background: radial-gradient(circle, #b76eff 0%, rgba(183, 110, 255, 0.4) 40%, transparent 70%);
+    bottom: -15%;
+    right: -12%;
+    background: radial-gradient(circle, rgba(183, 110, 255, 0.55) 0%, rgba(183, 110, 255, 0.18) 38%, transparent 68%);
     animation: moveBlob 30s infinite alternate-reverse ease-in-out;
 }
 
 .blob-3 {
-    top: 50%;
-    left: 50%;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, #38bdf8 0%, rgba(56, 189, 248, 0.3) 40%, transparent 70%);
+    top: 45%;
+    left: 45%;
+    width: 620px;
+    height: 620px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.45) 0%, rgba(56, 189, 248, 0.14) 38%, transparent 68%);
     animation: moveBlob 20s infinite alternate ease-in-out;
-    opacity: 0.2;
+    opacity: 0.14;
 }
 
 @keyframes moveBlob {
@@ -140,7 +140,6 @@ a, button, .work-card, .filter-btn, .modal-close, .nav-links a, .logo, .search-t
     color: var(--text-primary);
     opacity: 0.03;
     font-size: 2rem;
-    filter: blur(1px);
 }
 
 .el-1 { top: 15%; left: 10%; animation: float 20s infinite linear; }
@@ -733,9 +732,7 @@ html.js-ready .footer-col {
     opacity: 0;
     transform: translateY(45px);
     transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-                filter 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: opacity, transform;
+                transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
     backface-visibility: hidden;
 }
 
@@ -766,7 +763,6 @@ html.js-ready .reveal-scale {
     transform: translateY(32px) scale(0.95);
     transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
                 transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: opacity, transform;
 }
 
 html.js-ready .reveal-scale.is-revealed {
@@ -780,7 +776,6 @@ html.js-ready .reveal-left {
     transform: translateX(-40px);
     transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
                 transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: opacity, transform;
 }
 
 html.js-ready .reveal-left.is-revealed {
@@ -793,7 +788,6 @@ html.js-ready .reveal-right {
     transform: translateX(40px);
     transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
                 transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: opacity, transform;
 }
 
 html.js-ready .reveal-right.is-revealed {
@@ -5500,5 +5494,37 @@ footer {
     /* Disable heavy full-screen blend overlays on mobile */
     body::before {
         display: none !important;
+    }
+
+    /* Disable heavy full-screen ambient glow animations on mobile */
+    .bg-glows {
+        display: none !important;
+    }
+}
+
+/* ==========================================================================
+   OFF-SCREEN RENDERING OPTIMIZATION (CONTENT-VISIBILITY)
+   Skips layout/paint cost for far below-the-fold sections until scrolled near.
+   ========================================================================== */
+.kibblix-section,
+.upcoming-works,
+.recent-works,
+.campaign-explanation,
+.projects,
+.poster-gallery,
+.skills,
+.services,
+.process,
+.testimonials,
+.collaborate,
+.site-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 750px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glow-blob,
+    .element {
+        animation: none !important;
     }
 }

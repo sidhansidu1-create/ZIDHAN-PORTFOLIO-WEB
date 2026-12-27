@@ -1354,9 +1354,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const ctx = canvas.getContext('2d', { alpha: true });
         if (!ctx) return;
 
-        let dpr = window.devicePixelRatio || 1;
+        let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         function resizeCanvas() {
-            dpr = window.devicePixelRatio || 1;
+            dpr = Math.min(window.devicePixelRatio || 1, 1.5);
             canvas.width = Math.round(window.innerWidth * dpr);
             canvas.height = Math.round(window.innerHeight * dpr);
         }
@@ -1464,15 +1464,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
                 const passes = [
-                    { widthMult: 2.8, blur: 12, stroke: (a) => `rgba(161, 99, 247, ${a * 0.35})`, shadow: '#a163f7' },
-                    { widthMult: 1.5, blur: 6, stroke: (a) => `rgba(0, 242, 254, ${a * 0.8})`, shadow: '#00f2fe' },
-                    { widthMult: 0.55, blur: 2, stroke: (a) => `rgba(255, 255, 255, ${a * 0.95})`, shadow: '#ffffff' }
+                    { widthMult: 3.1, stroke: (a) => `rgba(161, 99, 247, ${a * 0.28})` },
+                    { widthMult: 1.6, stroke: (a) => `rgba(0, 242, 254, ${a * 0.72})` },
+                    { widthMult: 0.55, stroke: (a) => `rgba(255, 255, 255, ${a * 0.95})` }
                 ];
 
                 for (let p = 0; p < passes.length; p++) {
                     const pass = passes[p];
-                    ctx.shadowColor = pass.shadow;
-                    ctx.shadowBlur = pass.blur * dpr;
                     ctx.lineCap = 'round';
                     ctx.lineJoin = 'round';
 
@@ -1528,8 +1526,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 ctx.save();
                 ctx.translate(pt.x, pt.y);
                 ctx.fillStyle = pt.color;
-                ctx.shadowColor = pt.color;
-                ctx.shadowBlur = 6 * dpr;
 
                 const pSize = pt.size * pt.alpha;
                 ctx.beginPath();
@@ -1575,41 +1571,48 @@ document.addEventListener("DOMContentLoaded", () => {
         ];
         let noteCycle = 0;
 
-        // Pre-fetch raw audio arrayBuffer in the background for zero latency
-        let audioArrayBufferPromise = (async () => {
-            try {
-                const res = await fetch(WAND_SFX_URL);
-                if (res.ok) return await res.arrayBuffer();
-            } catch (_) {}
-            try {
-                const localRes = await fetch(WAND_SFX_FALLBACK);
-                if (localRes.ok) return await localRes.arrayBuffer();
-            } catch (_) {}
-            return null;
-        })();
+        // Lazy-fetch raw audio arrayBuffer ONLY after interaction when unmuted
+        let audioArrayBufferPromise = null;
+        function ensureWandAudioFetch() {
+            if (audioArrayBufferPromise || isMuted) return audioArrayBufferPromise;
+            audioArrayBufferPromise = (async () => {
+                try {
+                    const res = await fetch(WAND_SFX_URL);
+                    if (res.ok) return await res.arrayBuffer();
+                } catch (_) {}
+                try {
+                    const localRes = await fetch(WAND_SFX_FALLBACK);
+                    if (localRes.ok) return await localRes.arrayBuffer();
+                } catch (_) {}
+                return null;
+            })();
+            return audioArrayBufferPromise;
+        }
 
         function getAudioContext() {
             if (!audioCtx) {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
                 if (!AudioCtx) return null;
                 audioCtx = new AudioCtx();
+                window.__sharedAudioCtx = audioCtx;
                 masterGain = audioCtx.createGain();
                 masterGain.gain.setValueAtTime(isMuted ? 0 : 0.22, audioCtx.currentTime);
                 masterGain.connect(audioCtx.destination);
-
-                decodeWandAudio();
             }
             if (audioCtx.state === 'suspended') {
                 audioCtx.resume().catch(() => {});
+            }
+            if (!isMuted && !wandAudioBuffer) {
+                decodeWandAudio();
             }
             return audioCtx;
         }
 
         async function decodeWandAudio() {
-            if (wandAudioBuffer || isAudioLoading) return;
+            if (wandAudioBuffer || isAudioLoading || isMuted) return;
             isAudioLoading = true;
             try {
-                const rawBuffer = await audioArrayBufferPromise;
+                const rawBuffer = await ensureWandAudioFetch();
                 if (rawBuffer && audioCtx) {
                     const bufCopy = rawBuffer.slice(0);
                     wandAudioBuffer = await audioCtx.decodeAudioData(bufCopy);
@@ -2135,16 +2138,18 @@ document.addEventListener("DOMContentLoaded", () => {
         let flipAudioCtx = null;
         let flipAudioBuffer = null;
         let isFlipLoading = false;
-        let flipAudioEl = null;
 
-        // Pre-fetch and decode flip audio for 0ms latency polyphonic playback
+        // Lazy-fetch flip audio once (reuses shared AudioContext, zero eager double-download)
         const initFlipAudio = async () => {
+            if (flipAudioBuffer || isFlipLoading) return;
+            if (localStorage.getItem('wand_sfx_muted') === 'true') return;
             try {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
                 if (AudioCtx && !flipAudioCtx) {
-                    flipAudioCtx = new AudioCtx();
+                    flipAudioCtx = window.__sharedAudioCtx || new AudioCtx();
+                    window.__sharedAudioCtx = flipAudioCtx;
                 }
-                if (flipAudioCtx && !flipAudioBuffer && !isFlipLoading) {
+                if (flipAudioCtx) {
                     isFlipLoading = true;
                     let rawBuf = null;
                     try {
@@ -2166,26 +2171,16 @@ document.addEventListener("DOMContentLoaded", () => {
             finally {
                 isFlipLoading = false;
             }
-
-            // HTML5 Audio fallback
-            if (!flipAudioEl) {
-                try {
-                    flipAudioEl = new Audio();
-                    flipAudioEl.src = FLIP_SFX_URL;
-                    flipAudioEl.preload = 'auto';
-                    flipAudioEl.volume = 0.45;
-                } catch (_) {}
-            }
         };
-
-        // Eagerly pre-load the flip sound
-        initFlipAudio();
 
         let isSliderVisible = false;
         if ('IntersectionObserver' in window && stage) {
             const stageObs = new IntersectionObserver((entries) => {
-                if (entries[0]) isSliderVisible = entries[0].isIntersecting;
-            }, { threshold: 0.1 });
+                if (entries[0]) {
+                    isSliderVisible = entries[0].isIntersecting;
+                    if (isSliderVisible) initFlipAudio();
+                }
+            }, { threshold: 0.1, rootMargin: '250px 0px' });
             stageObs.observe(stage);
         }
         const isSliderInView = () => isSliderVisible;
@@ -2193,8 +2188,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const playFlipSound = () => {
             // Respect global navbar mute toggle
             if (localStorage.getItem('wand_sfx_muted') === 'true') return;
+            if (!flipAudioBuffer) {
+                initFlipAudio();
+                return;
+            }
 
-            // 1. Web Audio API (Zero latency, polyphonic overlapping)
+            // Web Audio API (Zero latency, polyphonic overlapping)
             if (flipAudioCtx && flipAudioBuffer) {
                 if (flipAudioCtx.state === 'suspended') {
                     flipAudioCtx.resume().catch(() => {});
@@ -2209,16 +2208,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     source.connect(gainNode);
                     gainNode.connect(flipAudioCtx.destination);
                     source.start(0);
-                    return;
-                } catch (_) {}
-            }
-
-            // 2. HTML5 Audio Fallback
-            if (flipAudioEl) {
-                try {
-                    const soundClone = flipAudioEl.cloneNode();
-                    soundClone.volume = 0.42;
-                    soundClone.play().catch(() => {});
                 } catch (_) {}
             }
         };
@@ -2431,6 +2420,44 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     setupSiteFooter();
+
+    // Lazy-load Cloudflare Turnstile when #contact approaches viewport or receives interaction
+    (function lazyLoadTurnstile() {
+        const contactSection = document.getElementById('contact');
+        const contactFormEl = document.getElementById('contact-form');
+        if (!contactSection || !contactFormEl) return;
+        let loaded = false;
+
+        function loadScript() {
+            if (loaded || document.querySelector('script[src*="turnstile/v0/api.js"]')) return;
+            loaded = true;
+            const s = document.createElement('script');
+            s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+            s.async = true;
+            s.defer = true;
+            s.crossOrigin = 'anonymous';
+            s.onerror = function() {
+                window.turnstileLoadFailed = true;
+                console.warn('Turnstile failed to load — spam check skipped.');
+            };
+            document.head.appendChild(s);
+        }
+
+        contactFormEl.addEventListener('focusin', loadScript, { once: true });
+        contactFormEl.addEventListener('pointerdown', loadScript, { once: true, passive: true });
+
+        if ('IntersectionObserver' in window) {
+            const obs = new IntersectionObserver((entries) => {
+                if (entries.some(e => e.isIntersecting)) {
+                    loadScript();
+                    obs.disconnect();
+                }
+            }, { rootMargin: '500px 0px' });
+            obs.observe(contactSection);
+        } else {
+            window.addEventListener('load', loadScript, { once: true });
+        }
+    })();
 });
 
 // Cloudflare Turnstile global callbacks.
