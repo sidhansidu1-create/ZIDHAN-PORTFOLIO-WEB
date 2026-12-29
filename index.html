@@ -261,6 +261,7 @@
     <!-- Preload Hero LCP Background Image for Instant Mobile LCP -->
     <link rel="preload" as="image" href="images/cosmic-bg.webp" type="image/webp" fetchpriority="high">
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+    <link rel="preconnect" href="https://media.zidhan.com" crossorigin>
 
     <!-- Google Fonts (Preconnected & Non-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -270,7 +271,7 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap"></noscript>
     
     <!-- CSS -->
-    <link rel="stylesheet" href="style.min.css?v=4.0">
+    <link rel="stylesheet" href="style.min.css?v=4.1">
     <!-- Icons (Self-hosted Lucide subset: 91 icons, ~17 KB vs 519 KB CDN) -->
     <script src="lucide-lite.min.js?v=1.0" defer></script>
     <!-- Cloudflare Turnstile is lazy-loaded in script.js when #contact approaches viewport -->
@@ -515,6 +516,187 @@
                 <div class="brand-slider-dots" style="display:none;" id="brandSliderDots">
                     <span class="brand-dot active" data-index="0"></span>
                     <span class="brand-dot" data-index="1"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1.5 AI FILMMAKING REEL SHOWCASE -->
+        <section class="ai-film-section" id="ai-filmmaking">
+            <div class="container">
+                <div class="ai-film-header fade-up">
+                    <span class="ai-film-eyebrow">
+                        <span class="ai-film-dot" aria-hidden="true"></span>
+                        <span>AI FILMMAKING &bull; 9:16 REELS</span>
+                    </span>
+                    <h2 class="section-title">AI Filmmaking</h2>
+                    <p class="section-subtitle">Cinematic AI-directed commercials, brand films, and visual reels. Tap any reel to watch in full with sound.</p>
+                </div>
+            </div>
+
+            <div class="film-gallery-wrapper" id="filmGalleryWrapper">
+                <div class="film-track" id="filmTrack">
+                    <article class="film-card" role="button" tabindex="0" aria-label="Play Audit Campaign AI film with sound" data-index="0" data-src="https://media.zidhan.com/01-audit-campaign.mp4" data-poster="https://media.zidhan.com/01-audit-campaign.webp" data-brand="PRO-4" data-title="Audit Campaign" data-duration="0:47">
+                        <img class="film-poster" src="https://media.zidhan.com/01-audit-campaign.webp" alt="PRO-4 Audit Campaign AI Film" width="540" height="960" loading="lazy" decoding="async">
+                        <video class="film-preview-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <div class="film-card-top">
+                            <span class="film-sound-pill" title="Includes Sound">
+                                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                                <span>0:47</span>
+                            </span>
+                        </div>
+                        <div class="film-play-orb" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                        </div>
+                        <div class="film-card-meta">
+                            <span class="film-brand-tag">PRO-4</span>
+                            <h3 class="film-card-title">Audit Campaign</h3>
+                        </div>
+                    </article>
+
+                    <article class="film-card" role="button" tabindex="0" aria-label="Play Kibblix Reel AI film with sound" data-index="1" data-src="https://media.zidhan.com/02-kibblix-reel.mp4" data-poster="https://media.zidhan.com/02-kibblix-reel.webp" data-brand="KIBBLIX" data-title="Premium Nutrition" data-duration="0:30">
+                        <img class="film-poster" src="https://media.zidhan.com/02-kibblix-reel.webp" alt="Kibblix Premium Nutrition AI Film" width="540" height="960" loading="lazy" decoding="async">
+                        <video class="film-preview-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <div class="film-card-top">
+                            <span class="film-sound-pill" title="Includes Sound">
+                                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                                <span>0:30</span>
+                            </span>
+                        </div>
+                        <div class="film-play-orb" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                        </div>
+                        <div class="film-card-meta">
+                            <span class="film-brand-tag">KIBBLIX</span>
+                            <h3 class="film-card-title">Premium Nutrition</h3>
+                        </div>
+                    </article>
+
+                    <article class="film-card" role="button" tabindex="0" aria-label="Play Green Innova Smarter Energy AI film with sound" data-index="2" data-src="https://media.zidhan.com/03-green-innova-reel.mp4" data-poster="https://media.zidhan.com/03-green-innova-reel.webp" data-brand="GREEN INNOVA" data-title="Smarter Energy Future" data-duration="0:32">
+                        <img class="film-poster" src="https://media.zidhan.com/03-green-innova-reel.webp" alt="Green Innova Smarter Energy AI Film" width="540" height="960" loading="lazy" decoding="async">
+                        <video class="film-preview-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <div class="film-card-top">
+                            <span class="film-sound-pill" title="Includes Sound">
+                                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                                <span>0:32</span>
+                            </span>
+                        </div>
+                        <div class="film-play-orb" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                        </div>
+                        <div class="film-card-meta">
+                            <span class="film-brand-tag">GREEN INNOVA</span>
+                            <h3 class="film-card-title">Smarter Energy Future</h3>
+                        </div>
+                    </article>
+
+                    <article class="film-card" role="button" tabindex="0" aria-label="Play Black Cat Day AI film with sound" data-index="3" data-src="https://media.zidhan.com/04-black-cat-day.mp4" data-poster="https://media.zidhan.com/04-black-cat-day.webp" data-brand="KIBBLIX" data-title="Black Cat Day" data-duration="0:35">
+                        <img class="film-poster" src="https://media.zidhan.com/04-black-cat-day.webp" alt="Kibblix Black Cat Day AI Film" width="540" height="960" loading="lazy" decoding="async">
+                        <video class="film-preview-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <div class="film-card-top">
+                            <span class="film-sound-pill" title="Includes Sound">
+                                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                                <span>0:35</span>
+                            </span>
+                        </div>
+                        <div class="film-play-orb" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                        </div>
+                        <div class="film-card-meta">
+                            <span class="film-brand-tag">KIBBLIX</span>
+                            <h3 class="film-card-title">Black Cat Day</h3>
+                        </div>
+                    </article>
+
+                    <article class="film-card" role="button" tabindex="0" aria-label="Play Green Innova EIFS AI film with sound" data-index="4" data-src="https://media.zidhan.com/05-green-innova-eifs.mp4" data-poster="https://media.zidhan.com/05-green-innova-eifs.webp" data-brand="GREEN INNOVA" data-title="EIFS Thermal Shield" data-duration="0:37">
+                        <img class="film-poster" src="https://media.zidhan.com/05-green-innova-eifs.webp" alt="Green Innova EIFS Thermal Shield AI Film" width="540" height="960" loading="lazy" decoding="async">
+                        <video class="film-preview-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <div class="film-card-top">
+                            <span class="film-sound-pill" title="Includes Sound">
+                                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                                <span>0:37</span>
+                            </span>
+                        </div>
+                        <div class="film-play-orb" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                        </div>
+                        <div class="film-card-meta">
+                            <span class="film-brand-tag">GREEN INNOVA</span>
+                            <h3 class="film-card-title">EIFS Thermal Shield</h3>
+                        </div>
+                    </article>
+
+                    <article class="film-card" role="button" tabindex="0" aria-label="Play PRO-4 Omni Channel AI film with sound" data-index="5" data-src="https://media.zidhan.com/06-omni-channel.mp4" data-poster="https://media.zidhan.com/06-omni-channel.webp" data-brand="PRO-4" data-title="Omni Channel" data-duration="1:00">
+                        <img class="film-poster" src="https://media.zidhan.com/06-omni-channel.webp" alt="PRO-4 Omni Channel AI Film" width="540" height="960" loading="lazy" decoding="async">
+                        <video class="film-preview-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <div class="film-card-top">
+                            <span class="film-sound-pill" title="Includes Sound">
+                                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                                <span>1:00</span>
+                            </span>
+                        </div>
+                        <div class="film-play-orb" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                        </div>
+                        <div class="film-card-meta">
+                            <span class="film-brand-tag">PRO-4</span>
+                            <h3 class="film-card-title">Omni Channel</h3>
+                        </div>
+                    </article>
+
+                    <article class="film-card" role="button" tabindex="0" aria-label="Play Kibblix Purina AI film with sound" data-index="6" data-src="https://media.zidhan.com/07-kibblix-purina.mp4" data-poster="https://media.zidhan.com/07-kibblix-purina.webp" data-brand="KIBBLIX" data-title="Thoughtful Nutrition" data-duration="0:22">
+                        <img class="film-poster" src="https://media.zidhan.com/07-kibblix-purina.webp" alt="Kibblix Purina Thoughtful Nutrition AI Film" width="540" height="960" loading="lazy" decoding="async">
+                        <video class="film-preview-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <div class="film-card-top">
+                            <span class="film-sound-pill" title="Includes Sound">
+                                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                                <span>0:22</span>
+                            </span>
+                        </div>
+                        <div class="film-play-orb" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                        </div>
+                        <div class="film-card-meta">
+                            <span class="film-brand-tag">KIBBLIX</span>
+                            <h3 class="film-card-title">Thoughtful Nutrition</h3>
+                        </div>
+                    </article>
+
+                    <article class="film-card" role="button" tabindex="0" aria-label="Play Harringtons AI film with sound" data-index="7" data-src="https://media.zidhan.com/08-harrinton.mp4" data-poster="https://media.zidhan.com/08-harrinton.webp" data-brand="KIBBLIX" data-title="Harringtons Feature" data-duration="0:46">
+                        <img class="film-poster" src="https://media.zidhan.com/08-harrinton.webp" alt="Kibblix Harringtons AI Film" width="540" height="960" loading="lazy" decoding="async">
+                        <video class="film-preview-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <div class="film-card-top">
+                            <span class="film-sound-pill" title="Includes Sound">
+                                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                                <span>0:46</span>
+                            </span>
+                        </div>
+                        <div class="film-play-orb" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                        </div>
+                        <div class="film-card-meta">
+                            <span class="film-brand-tag">KIBBLIX</span>
+                            <h3 class="film-card-title">Harringtons Feature</h3>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Nav buttons (desktop) -->
+                <button class="control-btn prev-btn film-nav-btn" id="filmPrevBtn" type="button" aria-label="Previous AI film">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <button class="control-btn next-btn film-nav-btn" id="filmNextBtn" type="button" aria-label="Next AI film">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </div>
+
+            <div class="container">
+                <div class="film-footer-bar">
+                    <span class="film-counter" id="filmCounter">01 / 08</span>
+                    <span class="film-sound-hint">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                        <span class="film-hint-desktop">Hover to preview &bull; Click to watch with sound</span>
+                        <span class="film-hint-mobile">Swipe to explore &bull; Tap to watch with sound</span>
+                    </span>
                 </div>
             </div>
         </section>
@@ -1735,6 +1917,7 @@
                         <li><a href="#home" class="footer-nav-link">Home</a></li>
                         <li><a href="#work" class="footer-nav-link">Selected Work</a></li>
                         <li><a href="#recognition" class="footer-nav-link">Brand Recognition</a></li>
+                        <li><a href="#ai-filmmaking" class="footer-nav-link">AI Filmmaking</a></li>
                         <li><a href="#skills" class="footer-nav-link">Skills &amp; Expertise</a></li>
                         <li><a href="#posters" class="footer-nav-link">Poster Gallery</a></li>
                         <li><a href="prompts.html" class="footer-nav-link">AI Prompt Library <span class="nav-tag-new">NEW</span></a></li>
@@ -1812,7 +1995,39 @@
         </div>
     </footer>
 
+    <!-- AI Filmmaking Full-Screen Video Modal -->
+    <div class="film-modal" id="filmModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="filmModalTitle">
+        <div class="film-modal-backdrop" id="filmModalBackdrop"></div>
+        <div class="film-modal-shell">
+            <button type="button" class="film-modal-nav film-modal-prev" id="filmModalPrev" aria-label="Previous reel">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <div class="film-modal-content">
+                <div class="film-modal-header">
+                    <div class="film-modal-meta">
+                        <span class="film-brand-tag" id="filmModalBrand">PRO-4</span>
+                        <h3 class="film-modal-title" id="filmModalTitle">Audit Campaign</h3>
+                    </div>
+                    <div class="film-modal-actions">
+                        <span class="film-modal-counter" id="filmModalCounter">01 / 08</span>
+                        <button type="button" class="film-modal-close" id="filmModalClose" aria-label="Close video player">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="film-modal-stage">
+                    <video id="filmModalVideo" controls playsinline preload="none"></video>
+                </div>
+            </div>
+
+            <button type="button" class="film-modal-nav film-modal-next" id="filmModalNext" aria-label="Next reel">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+        </div>
+    </div>
+
     <!-- Scripts (deferred + minified: non-blocking render path) -->
-    <script src="script.min.js?v=4.0" defer></script>
+    <script src="script.min.js?v=4.1" defer></script>
 </body>
 </html>

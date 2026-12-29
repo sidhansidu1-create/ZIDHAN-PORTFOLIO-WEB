@@ -177,6 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
         { title: "Home", category: "Section", desc: "Back to top of page", link: "#home" },
         { title: "Recent Works", category: "Section", desc: "Latest projects and campaigns", link: "#recent" },
         { title: "Work / Projects", category: "Section", desc: "Full portfolio gallery", link: "#work" },
+        { title: "AI Filmmaking", category: "Section", desc: "Cinematic AI-directed commercials, brand films, and 9:16 reels with sound", link: "#ai-filmmaking" },
         { title: "Campaign", category: "Page", desc: "Detailed 9-grid strategy and breakdown", link: "campaign.html" },
         { title: "AI Prompt Library", category: "Page", desc: "30+ practical, copy-ready AI prompts for graphic designers", link: "prompts.html" },
         { title: "Services", category: "Section", desc: "What I offer: Branding, Web, etc.", link: "#services" },
@@ -1339,6 +1340,273 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
+
+    // 7.5 AI Filmmaking Reel Showcase & Full-Screen Video Modal
+    (function initAIFilmmakingShowcase() {
+        const section = document.getElementById('ai-filmmaking');
+        const filmWrapper = document.getElementById('filmGalleryWrapper');
+        const filmTrack = document.getElementById('filmTrack');
+        const filmPrevBtn = document.getElementById('filmPrevBtn');
+        const filmNextBtn = document.getElementById('filmNextBtn');
+        const filmCounter = document.getElementById('filmCounter');
+        const cards = filmTrack ? Array.from(filmTrack.querySelectorAll('.film-card')) : [];
+
+        const modal = document.getElementById('filmModal');
+        const modalBackdrop = document.getElementById('filmModalBackdrop');
+        const modalVideo = document.getElementById('filmModalVideo');
+        const modalBrand = document.getElementById('filmModalBrand');
+        const modalTitle = document.getElementById('filmModalTitle');
+        const modalCounter = document.getElementById('filmModalCounter');
+        const modalClose = document.getElementById('filmModalClose');
+        const modalPrev = document.getElementById('filmModalPrev');
+        const modalNext = document.getElementById('filmModalNext');
+
+        if (!section || !filmWrapper || !filmTrack || !cards.length) return;
+
+        const total = cards.length;
+        const pad2 = (n) => String(n).padStart(2, '0');
+        let currentTranslate = 0;
+        let activeIndex = 0;
+        let modalIndex = 0;
+        let autoSlideTimer = null;
+        let isModalOpen = false;
+        let isSectionVisible = true;
+        const isDesktopPointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches && window.innerWidth > 768;
+
+        function getStepSize() {
+            const first = cards[0];
+            if (!first) return 304;
+            const gap = parseFloat(window.getComputedStyle(filmTrack).gap) || 24;
+            return first.offsetWidth + gap;
+        }
+
+        function updateCounter(index) {
+            const clamped = Math.max(0, Math.min(total - 1, index));
+            activeIndex = clamped;
+            if (filmCounter) {
+                filmCounter.textContent = `${pad2(clamped + 1)} / ${pad2(total)}`;
+            }
+        }
+
+        function applyTranslate(value) {
+            const maxScroll = Math.max(0, filmTrack.scrollWidth - filmWrapper.clientWidth);
+            currentTranslate = Math.max(-maxScroll, Math.min(0, value));
+            filmTrack.style.transform = `translateX(${currentTranslate}px)`;
+            const step = getStepSize();
+            const approxIdx = step > 0 ? Math.round(-currentTranslate / step) : 0;
+            updateCounter(approxIdx);
+        }
+
+        function shiftFilm(dir) {
+            if (window.innerWidth <= 768) return;
+            const step = getStepSize();
+            const maxScroll = Math.max(0, filmTrack.scrollWidth - filmWrapper.clientWidth);
+            if (maxScroll <= 0) return;
+
+            if (dir === 'next') {
+                if (-currentTranslate >= maxScroll - 8) {
+                    applyTranslate(0);
+                } else {
+                    applyTranslate(currentTranslate - step);
+                }
+            } else {
+                if (currentTranslate >= -8) {
+                    applyTranslate(-maxScroll);
+                } else {
+                    applyTranslate(currentTranslate + step);
+                }
+            }
+        }
+
+        function stopFilmAuto() {
+            if (autoSlideTimer) {
+                clearInterval(autoSlideTimer);
+                autoSlideTimer = null;
+            }
+        }
+
+        function startFilmAuto() {
+            stopFilmAuto();
+            if (isModalOpen || !isSectionVisible || document.hidden || window.innerWidth <= 768) return;
+            autoSlideTimer = setInterval(() => shiftFilm('next'), 4500);
+        }
+
+        if (filmNextBtn) {
+            filmNextBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                shiftFilm('next');
+                startFilmAuto();
+            });
+        }
+
+        if (filmPrevBtn) {
+            filmPrevBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                shiftFilm('prev');
+                startFilmAuto();
+            });
+        }
+
+        // Pause auto-scroll on hover
+        filmWrapper.addEventListener('mouseenter', stopFilmAuto);
+        filmWrapper.addEventListener('mouseleave', startFilmAuto);
+
+        // Mobile native scroll counter sync
+        let scrollSyncRaf = null;
+        filmWrapper.addEventListener('scroll', () => {
+            if (window.innerWidth > 768 || scrollSyncRaf) return;
+            scrollSyncRaf = requestAnimationFrame(() => {
+                const step = getStepSize();
+                const idx = step > 0 ? Math.round(filmWrapper.scrollLeft / step) : 0;
+                updateCounter(idx);
+                scrollSyncRaf = null;
+            });
+        }, { passive: true });
+
+        // Lazy muted hover preview (desktop pointer only — 0 KB video loaded until hover)
+        cards.forEach((card, idx) => {
+            const previewVideo = card.querySelector('.film-preview-video');
+            const src = card.getAttribute('data-src');
+
+            card.addEventListener('mouseenter', () => {
+                if (!previewVideo || !src || !isDesktopPointer() || isModalOpen) return;
+                if (!previewVideo.getAttribute('src')) {
+                    previewVideo.setAttribute('src', src);
+                }
+                const playPromise = previewVideo.play();
+                card.classList.add('is-previewing');
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(() => {
+                        card.classList.remove('is-previewing');
+                    });
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                if (!previewVideo) return;
+                card.classList.remove('is-previewing');
+                previewVideo.pause();
+            });
+
+            const openThisCard = () => openModal(idx);
+            card.addEventListener('click', openThisCard);
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openThisCard();
+                }
+            });
+        });
+
+        function pauseAllPreviews() {
+            cards.forEach((card) => {
+                card.classList.remove('is-previewing');
+                const pv = card.querySelector('.film-preview-video');
+                if (pv) pv.pause();
+            });
+        }
+
+        function loadModalReel(idx) {
+            modalIndex = (idx + total) % total;
+            const card = cards[modalIndex];
+            if (!card || !modalVideo) return;
+            const src = card.getAttribute('data-src') || '';
+            const poster = card.getAttribute('data-poster') || '';
+            const brand = card.getAttribute('data-brand') || '';
+            const title = card.getAttribute('data-title') || '';
+
+            if (modalBrand) modalBrand.textContent = brand;
+            if (modalTitle) modalTitle.textContent = title;
+            if (modalCounter) modalCounter.textContent = `${pad2(modalIndex + 1)} / ${pad2(total)}`;
+
+            modalVideo.pause();
+            modalVideo.setAttribute('poster', poster);
+            modalVideo.setAttribute('src', src);
+            modalVideo.muted = false;
+            modalVideo.load();
+            const p = modalVideo.play();
+            if (p && typeof p.catch === 'function') {
+                p.catch(() => {});
+            }
+        }
+
+        function openModal(idx) {
+            if (!modal || !modalVideo) return;
+            isModalOpen = true;
+            stopFilmAuto();
+            pauseAllPreviews();
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            loadModalReel(idx);
+            if (modalClose) modalClose.focus({ preventScroll: true });
+        }
+
+        function closeModal() {
+            if (!modal || !modalVideo) return;
+            isModalOpen = false;
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            modalVideo.pause();
+            modalVideo.removeAttribute('src');
+            modalVideo.load();
+            startFilmAuto();
+        }
+
+        if (modalClose) modalClose.addEventListener('click', closeModal);
+        if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+        if (modalPrev) modalPrev.addEventListener('click', () => loadModalReel(modalIndex - 1));
+        if (modalNext) modalNext.addEventListener('click', () => loadModalReel(modalIndex + 1));
+
+        document.addEventListener('keydown', (e) => {
+            if (!isModalOpen) return;
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeModal();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                loadModalReel(modalIndex - 1);
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                loadModalReel(modalIndex + 1);
+            }
+        });
+
+        // Only auto-scroll when section is visible in viewport and tab is active
+        if ('IntersectionObserver' in window) {
+            const obs = new IntersectionObserver((entries) => {
+                isSectionVisible = entries.some((entry) => entry.isIntersecting);
+                if (isSectionVisible) startFilmAuto();
+                else stopFilmAuto();
+            }, { threshold: 0.2 });
+            obs.observe(section);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stopFilmAuto();
+            else startFilmAuto();
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth <= 768) {
+                stopFilmAuto();
+                filmTrack.style.transform = '';
+                currentTranslate = 0;
+                const step = getStepSize();
+                const idx = step > 0 ? Math.round(filmWrapper.scrollLeft / step) : 0;
+                updateCounter(idx);
+            } else {
+                applyTranslate(currentTranslate);
+                startFilmAuto();
+            }
+        }, { passive: true });
+
+        updateCounter(0);
+        startFilmAuto();
+    })();
 
     // 8. Magic Wand Cursor Effect — Continuous Glowing Line Trail (Desktop Pointer Only)
     (function initMagicWandTrail() {
