@@ -1087,6 +1087,20 @@ document.addEventListener("DOMContentLoaded", () => {
     if (allWorkCards.length > 0) {
         allWorkCards.forEach(card => {
             card.addEventListener('click', () => {
+                // AI Filmmaking cards open the full-screen video player modal with sound
+                const filmIdxAttr = card.getAttribute('data-film-index');
+                if (filmIdxAttr !== null && typeof window.openAIFilmModal === 'function') {
+                    window.openAIFilmModal(parseInt(filmIdxAttr, 10));
+                    return;
+                }
+
+                // Latest Creative poster cards open the full-size lightbox modal
+                const creativeIdxAttr = card.getAttribute('data-creative-index');
+                if (creativeIdxAttr !== null && typeof window.openCreativeModal === 'function') {
+                    window.openCreativeModal(parseInt(creativeIdxAttr, 10));
+                    return;
+                }
+
                 const pId = card.getAttribute('data-project');
                 const data = projects[pId];
                 
@@ -1607,6 +1621,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         updateCounter(0);
         startFilmAuto();
+        window.openAIFilmModal = openModal;
     })();
 
     // 7.6 Latest Creatives 4:5 Poster Showcase (Filterable Carousel + Lightbox Modal)
@@ -1866,6 +1881,16 @@ document.addEventListener("DOMContentLoaded", () => {
         updateCounter(0);
         updateArrowVisibility();
         startAuto();
+        window.openCreativeModal = function(cardIndex) {
+            const targetCard = allCards.find((c) => parseInt(c.getAttribute('data-index'), 10) === cardIndex) || allCards[cardIndex];
+            if (!targetCard) return;
+            // Temporarily open directly against allCards order if card is filtered out
+            if (targetCard.classList.contains('is-hidden')) {
+                const allBtn = filterBtns.find((b) => b.getAttribute('data-brand-filter') === 'all');
+                if (allBtn) allBtn.click();
+            }
+            openModalForCard(targetCard);
+        };
     })();
 
     // 8. Magic Wand Cursor Effect — Continuous Glowing Line Trail (Desktop Pointer Only)

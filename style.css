@@ -1763,6 +1763,79 @@ html.js-ready .brand-card.is-revealed {
     aspect-ratio: 4/5;
 }
 
+/* Specific 9:16 ratio & overlays for AI Filmmaking cards in Projects grid */
+.work-card[data-category*="ai-filmmaking"] .work-image-container {
+    aspect-ratio: 9/16;
+}
+
+.work-card-film .work-image,
+.work-card-creative .work-image {
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .work-card-film:hover .work-image,
+    .work-card-creative:hover .work-image {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: scale(1.04);
+    }
+}
+
+.work-film-duration {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    background: rgba(5, 8, 16, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.94);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.work-film-duration svg {
+    color: #00f2fe;
+}
+
+.work-play-orb {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 3px;
+    background: rgba(8, 12, 22, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    z-index: 2;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.work-card-film:hover .work-play-orb {
+    transform: translate(-50%, -50%) scale(1.1);
+    background: linear-gradient(135deg, rgba(0, 242, 254, 0.92), rgba(123, 97, 255, 0.92));
+    border-color: transparent;
+    box-shadow: 0 0 24px rgba(0, 242, 254, 0.45);
+}
+
 .work-image {
     width: 100%;
     height: 100%;
