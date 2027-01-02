@@ -52,6 +52,9 @@
 /apple-touch-icon.png
   Cache-Control: public, max-age=2592000, immutable
 
+/og-cover.jpg
+  Cache-Control: public, max-age=2592000, immutable
+
 /site.webmanifest
   Cache-Control: public, max-age=86400
 
